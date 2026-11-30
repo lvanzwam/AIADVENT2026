@@ -16,24 +16,39 @@ function notify(msg) {
   const box=document.querySelector('#toast'); box.textContent=msg;box.classList.add('visible');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('visible'),5000);
 }
-function available(n){return n <= 8 && (preview || early || new Date() >= new Date(2026,11,n))}
+function available(n){return preview || early || new Date() >= new Date(2026,11,n)}
 function update(){
   doors.querySelectorAll('button').forEach((b,i)=>{
-    const n=i+1; b.classList.toggle('seen',seen(n));
+    const n=i+1; b.classList.toggle('seen',seen(n)); b.classList.toggle('available',available(n));
     b.setAttribute('aria-label','December '+n+(available(n)?(seen(n)?', revisit gift':', open gift'):', available December '+n));
     b.title=b.getAttribute('aria-label');
   });
+  document.querySelector('#unlock-status').hidden=!early;
+  document.querySelector('#access').hidden=early;
+  document.querySelector('#access-invite').hidden=early;
+  document.querySelector('#progress').value=Array.from(doors.children).filter((_,i)=>seen(i+1)).length;
   document.querySelector('#count').textContent=Array.from(doors.children).filter((_,i)=>seen(i+1)).length+' / 24 opened';
-  document.querySelector('#mode').textContent=preview?'Local preview · Choose any door':early?'Early access · Choose a door':'A new gift each day · December 2026';
+  document.querySelector('#mode').textContent=preview?'Local preview · Choose any door':early?'All 24 doors unlocked':'A new gift each day · December 2026';
 }
 const secret=document.querySelector('#secret');
 if(config.linkedinPost){secret.href=config.linkedinPost;secret.target='_blank';secret.rel='noopener noreferrer'}
-else secret.onclick=e=>{e.preventDefault();notify('The LinkedIn post link will appear here at launch.'+(local?' Preview code: '+config.localTestCode:''))};
+else secret.onclick=e=>{e.preventDefault();notify('The LinkedIn profile link will appear here at launch.'+(local?' Preview code: '+config.localTestCode:''))};
 document.querySelector('#access').onsubmit=e=>{
   e.preventDefault();const input=document.querySelector('#code'), code=input.value.trim().toUpperCase();
   if(![config.promoCode,local&&config.localTestCode].filter(Boolean).map(s=>s.toUpperCase()).includes(code)){notify('That code didn’t match. Check the code in your LinkedIn message.');input.select();return}
-  early=true;save('early','yes');track('Early access activated');input.value='';update();notify('Early access unlocked for this browser, including future additions when available.');
+  early=true;save('early','yes');track('Early access activated');input.value='';update();notify('All 24 doors unlocked!');
 };
+const snow=document.querySelector('#snow'), snowToggle=document.querySelector('#snow-toggle');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let snowOn=!reduced.matches && get('snow')!=='off';
+for(let i=0;i<34;i++){
+  const flake=document.createElement('i');
+  flake.style.cssText=`--x:${(i*37.17)%100}%;--size:${2+(i%5)*.8}px;--duration:${9+(i%9)*1.3}s;--delay:-${(i*2.7)%18}s;--drift:${i%2?34:-32}px;--opacity:${.25+(i%4)*.13}`;
+  snow.append(flake);
+}
+function showSnow(){snow.hidden=!snowOn;snowToggle.disabled=reduced.matches;snowToggle.title=reduced.matches?'Snow is disabled by your reduced motion setting':'Toggle snowfall';snowToggle.setAttribute('aria-pressed',String(snowOn));snowToggle.querySelector('span').textContent=snowOn?'Snow on':'Snow off'}
+snowToggle.onclick=()=>{snowOn=!snowOn;save('snow',snowOn?'on':'off');showSnow()};
+reduced.addEventListener('change',()=>{if(reduced.matches)snowOn=false;showSnow()});showSnow();
 function reset(){
   clearTimeout(opening);
   if(modal.open)modal.close();
@@ -71,10 +86,9 @@ function makeDoor(n,gifts){
   btn.innerHTML='<span class="light" aria-hidden="true">✦</span><span class="flap"></span>';
   btn.onclick=()=>{
     if(active)return;
-    if(n>8){notify('This gift is being prepared. Please visit again later.');return}
     if(!available(n)){notify('Door '+n+' opens on December '+n+', 2026.');return}
     active=btn;btn.classList.add('opening');shimmer(btn);
-    opening=setTimeout(()=>{renderGift(content,modal,n,gifts[n],{preview,notify});modal.showModal();track('Gift '+String(n).padStart(2,'0')+' opened');shimmer(document.querySelector('.paper'));modal.scrollTop=0;sessionSeen.add(n);save('day.'+n,'yes');update()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:580);
+    opening=setTimeout(()=>{renderGift(content,modal,n,gifts[n],{preview,notify});modal.showModal();track('Gift '+String(n).padStart(2,'0')+' opened');shimmer(document.querySelector('.paper'));modal.scrollTop=0;if(gifts[n]){sessionSeen.add(n);save('day.'+n,'yes')}update()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:580);
   };doors.append(btn);
 }
 try {
@@ -82,7 +96,7 @@ try {
   const gifts=await response.json();for(let i=1;i<=24;i++)makeDoor(i,gifts);update();
   function openReview(){
     const day=Number(location.hash.slice(1));
-    if(!preview || !Number.isInteger(day) || day<1 || day>8)return;
+    if(!preview || !Number.isInteger(day) || day<1 || day>24)return;
     history.replaceState(null,'',location.pathname+location.search);
     reset();doors.children[day-1].click();
   }

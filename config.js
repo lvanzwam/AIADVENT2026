@@ -1,5 +1,5 @@
 export const config = {
-  linkedinPost: '',
+  linkedinPost: 'https://www.linkedin.com/in/lanavanzwam/',
   promoCode: 'CHRISTMASAI',
   localTestCode: 'CHRISTMASAI',
   // Optional Cloudflare Web Analytics site token. Empty disables analytics.
