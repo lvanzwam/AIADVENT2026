@@ -1,0 +1,269 @@
+{
+  "1": [
+    "Excel, but Smarter",
+    [
+      [
+        "GPTExcel",
+        "https://gptexcel.app/"
+      ],
+      [
+        "Formula Bot",
+        "https://formulabot.com/"
+      ],
+      [
+        "Julius AI",
+        "https://julius.ai/"
+      ]
+    ],
+    [
+      [
+        "Compare my spreadsheets",
+        "Compare the two attached spreadsheets using [unique identifier] as the matching key. Identify missing records, duplicate entries and differences in matching fields. Create a reconciliation table showing the old value, new value and difference. Flag uncertain matches separately. Provide a summary and do not modify the original files."
+      ],
+      [
+        "Automate my Excel workflow",
+        "Act as an Excel automation specialist. Review my current workflow: [describe your process]. Identify repetitive manual steps and recommend the simplest reliable automation using Excel formulas, Power Query, VBA or Office Scripts. Provide a step-by-step implementation guide, including validation checks and potential errors."
+      ],
+      [
+        "Analyze my data",
+        "Act as a data analyst. Analyze the attached spreadsheet for trends, patterns, outliers, missing values and inconsistencies. Identify the five most meaningful insights, support each with calculations and recommend suitable visualizations. Summarize the findings in business-friendly language, distinguishing facts from assumptions."
+      ]
+    ]
+  ],
+  "2": [
+    "AI Regulation Radar",
+    [
+      [
+        "EU AI Act",
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      ],
+      [
+        "GDPR",
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      ],
+      [
+        "AI regulatory framework",
+        "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+      ],
+      [
+        "NIS2",
+        "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
+      ],
+      [
+        "AI Act Service Desk",
+        "https://ai-act-service-desk.ec.europa.eu/"
+      ],
+      [
+        "OECD AI Policy Observatory",
+        "https://oecd.ai/"
+      ],
+      [
+        "EDPB",
+        "https://www.edpb.europa.eu/"
+      ],
+      [
+        "OWASP GenAI Security",
+        "https://genai.owasp.org/"
+      ],
+      [
+        "AI Safety Report",
+        "https://internationalaisafetyreport.org/"
+      ]
+    ],
+    [
+      [
+        "My weekly AI regulation briefing",
+        "Every Monday at 9 AM in my timezone, review the past seven days of AI regulation and governance news. Prioritize the EU and flag significant international developments. Look for new laws, proposals, regulator guidance, enforcement decisions and major AI safety incidents with policy implications.\n\nRank up to five changes by practical impact. For each, tell me what changed, who is affected, why it matters and what to watch or do next. Label its legal status, separate publication dates from effective dates, and link to a dated primary source. If nothing material changed, say so."
+      ]
+    ]
+  ],
+  "3": [
+    "Build Your First AI Agent",
+    [
+      [
+        "ChatGPT GPTs",
+        "https://chatgpt.com/gpts"
+      ],
+      [
+        "Copilot Studio",
+        "https://copilotstudio.microsoft.com/"
+      ],
+      [
+        "Gemini",
+        "https://gemini.google.com/"
+      ]
+    ],
+    [
+      [
+        "Agent starter template",
+        "AGENT NAME:\nPURPOSE:\nAI MODEL:\nINSTRUCTIONS:\nKNOWLEDGE SOURCES:\nAVAILABLE TOOLS:\nMEMORY AND STATE:\nGUARDRAILS:\nHUMAN APPROVAL REQUIREMENTS:\nEXPECTED OUTPUT:\nTEST SCENARIOS:"
+      ]
+    ]
+  ],
+  "4": [
+    "10 Essential AI Terms",
+    [],
+    []
+  ],
+  "5": [
+    "A little less chaos.",
+    [
+      [
+        "Explore the original ADHD Skill",
+        "https://github.com/ayghri/i-have-adhd"
+      ]
+    ],
+    [
+      [
+        "My thoughts are everywhere",
+        "Help me organize my unstructured thoughts. Separate tasks, ideas, worries and decisions. Identify the three most important priorities and suggest one small next action. Keep the response short and easy to scan."
+      ],
+      [
+        "I don’t know where to start",
+        "Help me start this task: [task]. Break it into small, manageable actions. Give me only the first step, ideally something I can complete in under five minutes. Wait for my response before continuing."
+      ],
+      [
+        "Everything feels like too much",
+        "Give me the essential information first. Use short paragraphs, clear headings and simple language. Limit recommendations to three options. Distinguish what I need to know now from optional details."
+      ],
+      [
+        "Make it permanent",
+        "Keep responses concise and structured. Put the most important information first. Break complex tasks into small actions. Avoid overwhelming me with options. Ask one question at a time when possible. End task-oriented responses with a clear next step."
+      ]
+    ]
+  ],
+  "6": [
+    "AI for Presentations",
+    [
+      [
+        "Gamma",
+        "https://gamma.app/"
+      ],
+      [
+        "Canva",
+        "https://www.canva.com/"
+      ],
+      [
+        "Beautiful.ai",
+        "https://www.beautiful.ai/"
+      ]
+    ],
+    [
+      [
+        "Create a presentation",
+        "Create a 10-slide presentation about [topic] for [audience]. Define a clear narrative, key messages, suggested visuals and speaker notes. Keep each slide focused on one main idea."
+      ],
+      [
+        "Report to slides",
+        "Transform the attached report into a concise executive presentation. Highlight key findings, supporting data, risks and recommended actions. Do not invent information."
+      ],
+      [
+        "Review my slides",
+        "Review my presentation for clarity, storytelling, visual hierarchy and audience engagement. Suggest specific improvements for each slide while preserving the original facts."
+      ]
+    ]
+  ],
+  "7": [
+    "Unlock Your AI Settings",
+    [
+      [
+        "ChatGPT Help",
+        "https://help.openai.com/"
+      ],
+      [
+        "Microsoft Copilot Help",
+        "https://support.microsoft.com/copilot"
+      ]
+    ],
+    [
+      [
+        "5-minute personalization hack",
+        "Interview me about my professional role, responsibilities, communication style, recurring tasks and preferences. Ask one question at a time. Based on my answers, create concise custom instructions that I can add to my AI assistant’s personalization settings."
+      ]
+    ]
+  ],
+  "8": [
+    "Give Your AI New Skills",
+    [
+      [
+        "Claude Skills",
+        "https://github.com/anthropics/skills"
+      ],
+      [
+        "Codex Skills",
+        "https://developers.openai.com/codex/skills/"
+      ],
+      [
+        "GitHub Copilot",
+        "https://docs.github.com/en/copilot"
+      ],
+      [
+        "Microsoft 365 Copilot",
+        "https://learn.microsoft.com/en-us/copilot/"
+      ],
+      [
+        "Skills.sh",
+        "https://skills.sh/"
+      ]
+    ],
+    []
+  ],
+  "9": [
+    "The AI Skills Library",
+    [
+      [
+        "Agent Skills",
+        "https://agentskills.io/"
+      ],
+      [
+        "Skills.sh",
+        "https://skills.sh/"
+      ],
+      [
+        "Anthropic Skills",
+        "https://github.com/anthropics/skills"
+      ]
+    ],
+    []
+  ],
+  "10": [
+    "Learn Anything with AI",
+    [
+      [
+        "NotebookLM",
+        "https://notebooklm.google.com/"
+      ]
+    ],
+    [
+      [
+        "Learning coach",
+        "Create a learning plan for [topic]. Ask one question at a time, test my understanding and explain my mistakes."
+      ]
+    ]
+  ],
+  "11": [
+    "Make AI Write Like You",
+    [],
+    [
+      [
+        "Create my style guide",
+        "Analyze my writing samples. Identify tone, vocabulary, sentence length and structure. Create reusable writing instructions that preserve my voice."
+      ]
+    ]
+  ],
+  "12": [
+    "Stranger Than Fiction",
+    [
+      [
+        "Original hide-and-seek research",
+        "https://openai.com/index/emergent-tool-use/"
+      ]
+    ],
+    []
+  ],
+  "24": [
+    "AI Prompt Builder",
+    [],
+    []
+  ]
+}
