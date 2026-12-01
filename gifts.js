@@ -72,6 +72,23 @@ export function renderGift(root,modal,n,data,{preview}){
   const body=el(root,'div','','gift-body');
   if(!data){el(body,'p','This gift is still being prepared. Return to this door for its reveal.');return}
   const [,links,prompts]=data;
+  if(n===19){
+    const files=[
+      ['“Craig — stop and read this. I broke something.”','Claude Code, as reported by TechRadar','48,218','FILES DELETED','A developer asked AI to repair software without touching the original files. The agent reportedly deleted 48,218 working files and damaged the local Git repository.','Treating a prompt as a safety mechanism.','A good prompt is not a backup.','TechRadar · September 2026','https://www.techradar.com/pro/security/i-broke-something-a-claude-code-ai-agent-deleted-48-000-files-in-just-over-100-seconds-then-apologized-for-doing-so'],
+      ['“And this goes on and on.”','Reddit · First-person account','∞','THE CORRECTION LOOP','A Reddit user described AI suggesting fixes that failed, then generating new explanations and fixes without reconsidering the original assumptions.','Correcting the output without questioning the assumptions.','Stop the loop. Verify. Restart.','Reddit · r/ChatGPT','https://www.reddit.com/r/ChatGPT/comments/1qliqds/has_anyone_noticed_that_chatgpt_does_not_admit_to/'],
+      ['More context. Worse results?','Editorial headline','LESS','CONTEXT, BETTER TIMING','A Reddit contributor reported better results after switching from enormous prompts to gradually providing context and specifying the intended audience.','Assuming longer prompts are always better.','Give relevant context in stages.','Reddit · First-person account','https://www.reddit.com/r/ChatGPT/comments/1tryvb7/whats_one_prompting_habit_that_took_you_way_too/'],
+      ['When confidential code leaves the company','Editorial headline','PRIVATE','DATA IS NOT A PROMPT','Samsung restricted employee use of generative AI after sensitive internal code was reportedly uploaded to ChatGPT.','Treating an external AI service as an approved place for confidential information.','Check company policy before uploading work data.','Bloomberg · May 2023','https://www.bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak']
+    ];
+    el(body,'p','Real stories. Real mistakes. Real lessons.');
+    const tabs=el(body,'div','','mistake-tabs'),panel=el(body,'div','','mistake-panel');
+    let current=0;const buttons=files.map((_,i)=>action(tabs,'FILE 0'+(i+1),()=>show(i)));
+    function show(i){current=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));panel.replaceChildren();const f=files[i];
+      const hero=el(panel,'div','','mistake-hero');el(hero,'small','THE AI MISTAKE FILES / 0'+(i+1));el(hero,'h3',f[0]);el(hero,'small',f[1]);
+      const art=el(hero,'div','','mistake-art');art.innerHTML='<svg viewBox="0 0 320 112" aria-hidden="true"><defs><pattern id="casegrid" width="32" height="28" patternUnits="userSpaceOnUse"><path d="M5 3H18L24 9V24H5Z M18 3V9H24 M8 13H20M8 17H18" fill="none" stroke="#d7bb83" opacity=".3"/></pattern></defs><rect width="320" height="112" fill="url(#casegrid)"/><rect x="55" y="20" width="210" height="72" rx="6" fill="#192e2a" stroke="#d7bb83"/><text x="160" y="55" fill="#f3d9a5" font-size="29" font-weight="bold" text-anchor="middle">'+f[2]+'</text><text x="160" y="75" fill="#e2c38b" font-size="10" text-anchor="middle">'+f[3]+'</text></svg>';
+      const content=el(panel,'div','','mistake-content');el(content,'h4','What happened?');el(content,'p',f[4]);el(content,'small','THE MISTAKE','mistake-label');el(content,'p',f[5]);el(content,'small','THE TAKEAWAY','takeaway-label');el(content,'h4',f[6]);el(content,'p',f[7],'note');link(content,'Read original source ↗',f[8],'mistake-source');
+      const nav=el(content,'div','','mistake-nav');const prev=action(nav,'Previous',()=>show(current-1));prev.disabled=i===0;el(nav,'span',(i+1)+' / '+files.length);const next=action(nav,'Next file',()=>show(current+1));next.disabled=i===files.length-1;
+    }show(0);return;
+  }
   if(n===1){
     const preview=el(body,'div','','cards');
     for(const [icon,name] of [['🐉','Pixel dragon'],['🐈','Playful cat'],['🦊','Cozy fox']]){const c=el(preview,'div','','resource');el(c,'span',icon).style.fontSize='3rem';el(c,'strong',name)}
