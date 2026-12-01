@@ -384,6 +384,29 @@
     [],
     []
   ],
+  "20": [
+    "Your Personal Travel Challenge",
+    [
+      [
+        "ChatGPT",
+        "https://chatgpt.com/"
+      ],
+      [
+        "Copilot",
+        "https://copilot.microsoft.com/"
+      ],
+      [
+        "Claude",
+        "https://claude.ai/"
+      ]
+    ],
+    [
+      [
+        "Magic Prompt",
+        "# Your Personal Travel Challenge\n\nAct as my creative travel designer. Explore the conversation history and memories you genuinely have access to. Identify my interests, travel preferences, hobbies, favourite environments and forgotten travel dreams. Never invent personal details.\n\nAsk me three short questions to confirm my departure location and preferred dates, budget and transport preferences, and who is travelling with me. Allow custom answers and wait for my response.\n\nCreate three distinct personalised adventures:\n- The Weekend Escape: a short, realistic getaway.\n- The Unexpected Adventure: somewhere I might never have considered.\n- The Dream Journey: a memorable longer adventure.\n\nFor each, explain why it suits me, suggest a realistic itinerary, transport options, approximate budget with currency and assumptions, unusual places to explore, and five playful secret missions tailored to my interests. Respect accessibility, safety, local rules and my confirmed constraints.\n\nCheck current routes, prices, opening hours and entry requirements using reliable sources when browsing is available. Link to official sources and clearly distinguish estimates from verified information. Never invent availability or booking links. If browsing is unavailable, label the plan provisional.\n\nCreate a beautiful original cinematic travel poster for each adventure if image generation is available. Otherwise explain the limitation. Do not depict an invented scene as a verified photograph of a real destination.\n\nKeep the experience concise, surprising and practical. Use English throughout. Ask me which adventure I would choose, then help me refine it. Do not make bookings without my explicit approval.\n\nBegin with the three questions."
+      ]
+    ]
+  ],
   "21": [
     "Did I Really Say That?",
     [
