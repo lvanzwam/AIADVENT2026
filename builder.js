@@ -1,37 +1,31 @@
-import {el, action, copy, link} from './ui.js';
-import {templates} from './templates.js';
-
+import {el,action,copy,link,details} from './ui.js';
+const examples=[
+['Email','Write a professional email.','Write a polite follow-up email to a supplier requesting an overdue invoice. Maximum 80 words. No unnecessary introductions.','Audience, purpose, tone and length.'],
+['Research','Tell me everything about AI.','Explain three practical applications of AI in HR operations. Include limitations and reliable sources.','Scope, evidence and relevance.'],
+['Excel','Help me with Excel.','Create an Excel 365 formula that identifies duplicate employee IDs in column A. Explain how to apply it.','Version, data location and expected result.'],
+['Documents','Check this document.','Review this document for inconsistencies, missing information and unclear wording. Return findings in a table. Do not rewrite the document.','Review criteria, format and boundaries.']];
+const hacks=[
+['Give an example','Show the desired result rather than describing every detail.','Use the example below as a reference for structure, tone and level of detail.'],
+['Edit only what changed','Avoid regenerating an entire document for a small correction.','Revise only the selected paragraph. Keep everything else unchanged.'],
+['Separate instructions from data','Use clear labels and delimiters.','TASK: Summarise the text.\nOUTPUT: Five key points.\nSOURCE TEXT:\n---\n[Insert text]\n---'],
+['Set boundaries','Prevent unwanted work and unsupported guesses.','Do not invent missing information. Flag uncertainty.'],
+['Match the model to the task','Use a fast model for simple tasks and deeper reasoning for complex problems.','']];
+const resources=[['OpenAI Tokenizer','Inspect token counts for your own text.','https://platform.openai.com/tokenizer'],['OpenAI Prompt Engineering','Official prompting guidance.','https://platform.openai.com/docs/guides/prompt-engineering'],['Prompt Engineering Guide','Explore prompting techniques.','https://www.promptingguide.ai/'],['Learn Prompting','Learn through practical lessons.','https://learnprompting.org/'],['Awesome ChatGPT Prompts','Browse community prompt examples.','https://github.com/f/awesome-chatgpt-prompts']];
 export function builder(root){
-  const grid=el(root,'div','','template-grid');
-  const workspace=el(root,'section','','template-workspace');
-  const title=el(workspace,'h3');
-  const form=el(workspace,'form','','template-fields');
-  const example=action(workspace,'Try an example',fillExample,'example-button');
-  const label=el(workspace,'label','Live prompt preview','entry');
-  const output=el(label,'textarea');output.rows=12;
-  const status=el(workspace,'p','Edit the preview directly. Changing an input refreshes it.','note');
-  const actions=el(workspace,'div','','result-actions');
-  copy(actions,'Copy Prompt',()=>output.value);
-  link(actions,'Open ChatGPT','https://chatgpt.com/','assistant-link');
-  link(actions,'Open Copilot','https://m365.cloud.microsoft/chat','assistant-link');
-  let current=0, inputs=[];
-  const buttons=templates.map((template,i)=>{
-    const b=action(grid,'',()=>select(i),'template-card');
-    el(b,'span',template.icon,'template-icon').setAttribute('aria-hidden','true');
-    el(b,'span',template.name);return b;
-  });
-  function render(){
-    const t=templates[current];
-    const context=t.fields.map(([name],i)=>name+': '+(inputs[i].value.trim()||'['+name+']')).join('\n');
-    output.value='Act as a '+t.role+'.\n\n'+context+'\n\nApproach\n'+t.method+'\n\nDeliverables\n'+t.deliver+'\n\nQuality requirements\n'+t.quality;
-  }
-  function fillExample(){inputs.forEach((input,i)=>input.value=templates[current].fields[i][1]);render()}
-  function select(index){
-    current=index;const t=templates[index];title.textContent=t.name;
-    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
-    form.replaceChildren();inputs=t.fields.map(([name,sample])=>{
-      const label=el(form,'label',name,'entry');const input=el(label,'textarea');input.rows=2;input.placeholder='e.g. '+sample;input.addEventListener('input',render);return input;
-    });render();
-  }
-  select(0);
+ const wrap=el(root,'div','','finale-guide');
+ const hero=el(wrap,'div','','finale-hero');el(hero,'div','✦  ❄  ✦','finale-stars');el(hero,'small','THE CHRISTMAS SPECIAL');el(hero,'h3','Think smarter.\nPrompt better.');el(hero,'p','A little less guessing. A lot more clarity.');el(hero,'div','✧ ───── ✦ ───── ✧','finale-stars');
+ const nav=el(wrap,'nav','','finale-nav');
+ const sections=[];
+ ['Compare','Save tokens','5 hacks','Resources'].forEach((t,i)=>action(nav,t,()=>sections[i].scrollIntoView({behavior:'smooth',block:'start'})));
+ function panel(n,title){const p=el(wrap,'section','','finale-panel');sections.push(p);el(p,'small','✦  '+n+'  /  CHRISTMAS CHEAT SHEET','finale-kicker');el(p,'h3',title);return p;}
+ const a=panel('01','Better prompts, better results');const tabs=el(a,'div','','finale-tabs');const compare=el(a,'div');let selected=0;
+ const buttons=examples.map((e,i)=>action(tabs,e[0],()=>show(i)));
+ function show(i){selected=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));compare.replaceChildren();const e=examples[i];for(const [label,value,cls] of [['WEAK PROMPT',e[1],'weak'],['SMART PROMPT',e[2],'smart']]){const c=el(compare,'div','','finale-example '+cls);el(c,'small',label);el(c,'p',value);if(cls==='smart')copy(c,'Copy example',value);}el(compare,'p','What changed: '+e[3],'note');}show(0);
+ const b=panel('02','Stop wasting tokens');el(b,'p','Same task, different answer lengths.');for(const [label,v] of [['Unnecessarily long',2000],['Structured',800],['Focused',200]]){const r=el(b,'div','','finale-meter');el(r,'span',label+' · '+v.toLocaleString('en-US')+' tokens');const track=el(r,'div','','finale-track');const fill=el(track,'i');fill.style.width=(v/20)+'%';}
+ el(b,'p','Illustrative output lengths, not measured usage. A longer input may reduce repeated requests. Tokens, subscription limits and credits are different; costs depend on the provider and model.','note');link(b,'Check your own text with the tokenizer ↗',resources[0][2]);
+ const c=panel('03','Five prompting hacks');hacks.forEach(([name,desc,p],i)=>{const card=el(c,'div','','finale-hack');el(card,'small',String(i+1).padStart(2,'0'));el(card,'h4',name);el(card,'p',desc);if(p){const d=details(card,'Try this instruction');el(d,'p',p,'prompt');copy(d,'Copy hack',p);}});
+ const d=panel('04','Your prompting bookshelf');resources.forEach(([name,desc,url])=>{const r=link(d,'',url,'finale-resource');el(r,'strong',name+' ↗');el(r,'span',desc);});
+ const sheet=['THE ART OF PROMPTING — CHRISTMAS SPECIAL',...examples.map(e=>e[0]+'\nWeak: '+e[1]+'\nSmart: '+e[2]+'\nWhy: '+e[3]),...hacks.map(h=>h.join('\n')),...resources.map(r=>r.join('\n'))].join('\n\n');
+ action(wrap,'Save Prompting Cheat Sheet',()=>{const url=URL.createObjectURL(new Blob([sheet],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Christmas-Prompting-Cheat-Sheet.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'finale-save');
+ el(wrap,'p','✦ Merry Christmas & happy prompting! ✦','finale-footer');
 }
