@@ -229,3 +229,24 @@ dialog[open]{animation:gift-reveal .38s cubic-bezier(.16,.85,.25,1) both}@keyfra
 
 /* Christmas finale */
 .day-24 .finale-guide{color:#254b36}.day-24 .finale-hero{position:relative;text-align:center;padding:30px 16px;border:1px solid #d5b571;border-radius:16px;background:radial-gradient(circle at 50% 0%,#58725a,#173e30 68%);color:#fff0d3;box-shadow:inset 0 0 0 5px #d5b57133;margin-bottom:16px}.day-24 .finale-hero h3{white-space:pre-line;font:clamp(32px,7vw,50px)/1.1 Georgia;color:#fff0d3;margin:14px 0}.day-24 .finale-hero small,.day-24 .finale-stars{color:#e5c181;letter-spacing:.15em}.day-24 .finale-nav,.day-24 .finale-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.day-24 .finale-nav button,.day-24 .finale-tabs button{background:#f3e7ce;color:#254b36;border:1px solid #cbb17c;border-radius:10px;padding:12px 6px}.day-24 .finale-tabs button[aria-pressed=true]{background:#254b36;color:#fff0d3}.day-24 .finale-panel{background:#fffaf0;border:1px solid #d5bd8d;border-radius:14px;padding:16px;margin:16px 0;scroll-margin-top:12px}.day-24 .finale-kicker{color:#987443;font-size:.67rem;letter-spacing:.1em}.day-24 .finale-panel h3{font:1.6rem Georgia;margin:10px 0 16px}.day-24 .finale-example{padding:14px;border-radius:10px;margin:10px 0}.day-24 .finale-example.weak{background:#f1e2df;color:#743b40}.day-24 .finale-example.smart{background:#e3ebdb;color:#254b36}.day-24 .finale-example small{font-weight:bold;letter-spacing:.08em}.day-24 .finale-meter{margin:14px 0;font-size:.9rem}.day-24 .finale-track{height:12px;background:#e8dfcd;border-radius:8px;overflow:hidden;margin-top:6px}.day-24 .finale-track i{display:block;height:100%;background:#a65350;border-radius:8px}.day-24 .finale-meter:nth-of-type(2) i{background:#b99553}.day-24 .finale-meter:nth-of-type(3) i{background:#38765b}.day-24 .finale-hack{border-top:1px solid #dfcfad;padding:14px 0}.day-24 .finale-hack>small{color:#987443}.day-24 .finale-hack h4{margin:4px 0;font-size:1.15rem}.day-24 .finale-hack p{margin:8px 0}.day-24 .finale-resource{display:flex;flex-direction:column;gap:4px;border-top:1px solid #dfcfad;padding:13px 0;text-decoration:none}.day-24 .finale-resource span{font-size:.85rem;color:#596958}.day-24 .finale-save{width:100%;background:#254b36;color:#fff0d3;border:1px solid #d5b571;border-radius:24px;padding:14px}.day-24 .finale-footer{text-align:center;color:#987443;font:italic 1rem Georgia}
+
+
+/* December 19: editorial incident files */
+.day-19 .mistake-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.day-19 .mistake-tabs button{min-width:0;padding:10px 3px;font-size:12px;border:1px solid #c5ae80;border-radius:8px;background:#eee1c8;color:#244437}
+.day-19 .mistake-tabs button[aria-pressed=true]{background:#244437;color:#fff0d3}
+.day-19 .mistake-panel{border:1px solid #d1bd95;border-radius:15px;overflow:hidden;background:#fffcf4;color:#34483c}
+.day-19 .mistake-hero{background:#152b29;color:#f0d7a4;padding:22px;display:grid;gap:10px}
+.day-19 .mistake-tabs:has(button:nth-child(2)[aria-pressed=true])+.mistake-panel .mistake-hero{background:#702c3b}
+.day-19 .mistake-hero h3{font-family:Georgia,serif;font-size:clamp(23px,5vw,34px);line-height:1.2;color:#fff0d3;margin:0}
+.day-19 .mistake-hero small{color:#d5bd90;letter-spacing:.04em}
+.day-19 .mistake-art svg{display:block;width:100%;height:auto}
+.day-19 .mistake-content{padding:20px;display:grid;gap:12px}
+.day-19 .mistake-content p,.day-19 .mistake-content h4{margin:0;color:#34483c;line-height:1.5}
+.day-19 .mistake-content h4{font-size:19px;color:#234437}
+.day-19 .mistake-label,.day-19 .takeaway-label{border-top:1px solid #d1bd95;padding-top:12px;font-weight:700;letter-spacing:.08em;color:#963d3a}
+.day-19 .takeaway-label{color:#94703c}
+.day-19 .mistake-source{display:block;text-align:center;border:1px solid #bca77d;padding:11px;border-radius:8px;color:#234437}
+.day-19 .mistake-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.day-19 .mistake-nav button{padding:9px 12px;border-radius:8px}
+.day-19 .mistake-nav button:disabled{opacity:.45}
