@@ -6,6 +6,7 @@ import {radar} from './radar.js';
 import {quiz} from './quiz.js';
 
 const subtitles={
+  20:'Your personality. Your adventure.',
   16:'One you. Three lives. Infinite possibilities.',
   21:'Your past is about to testify.',
   17:'Your imagination. Brought to life with AI.',
@@ -75,6 +76,16 @@ export function renderGift(root,modal,n,data,{preview}){
   const body=el(root,'div','','gift-body');
   if(!data){el(body,'p','This gift is still being prepared. Return to this door for its reveal.');return}
   const [,links,prompts]=data;
+  if(n===20){
+    const lights=el(head,'div','','sketch-lights');lights.setAttribute('aria-hidden','true');head.insertBefore(lights,title);for(let i=0;i<11;i++)el(lights,'i');
+    const art=el(head,'img','','parallel-art');art.src='./assets/travel-challenge.svg';art.alt='Snowy village, mountain sleeper train and northern lights cabin';
+    el(body,'p','Discover three extraordinary adventures inspired by your interests, travel preferences and forgotten dreams.');
+    section(body,'Your travel challenge');const steps=el(body,'ol');['Copy the magic prompt.','Answer three short travel questions.','Discover three personalised itineraries, secret missions and travel posters.'].forEach(s=>el(steps,'li',s));
+    copy(body,'✦ Copy Magic Prompt',prompts[0][1]).classList.add('travel-copy');
+    const full=details(body,'View full prompt');el(full,'p',prompts[0][1],'prompt');
+    const nav=el(body,'div','','sketch-assistants');links.forEach(([name,url])=>link(nav,name,url));
+    el(body,'p','Illustrative travel imagery. Verify prices and routes before booking. Image generation depends on your assistant.','note');return;
+  }
   if(n===16){
     const lights=el(head,'div','','sketch-lights');lights.setAttribute('aria-hidden','true');head.insertBefore(lights,title);for(let i=0;i<11;i++)el(lights,'i');
     const art=el(head,'img','','parallel-art');art.src='./assets/parallel-universe.svg';art.alt='Three illustrated example film posters: The Inventor, The Artist and The Explorer';
