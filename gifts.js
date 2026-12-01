@@ -115,11 +115,54 @@ export function renderGift(root,modal,n,data,{preview}){
     return;
   }
   if(n===14){
-    el(body,'p','Try one prompt in a new chat, or add it to your personalization instructions.');
-    const row=el(body,'div','','reply-pair');
-    const examples=['What evidence supports that assumption? Here is a counterargument worth considering.','An ambitious plan. Your calendar, however, may have a few objections.'];
-    prompts.forEach(([name,value],i)=>{const c=el(row,'section');el(c,'h3',name);el(c,'p',i===0?'Challenges assumptions and avoids automatic agreement.':'Thoughtful, direct conversation with a little wit.');copy(c,'Copy Prompt',value);el(details(c,'View prompt'),'p',value,'prompt');el(details(c,'View example'),'p',examples[i])});
-    cards(body,links);el(body,'p','Illustrative examples. Original community attribution has not been independently verified.','note');return
+    el(body,'p','One question. Six personalities. Completely different responses.','personality-intro');
+    const examples=[
+      'Why did you commit to 14 tasks in the first place? Your plan is unrealistic. Identify what actually needs to be done tomorrow.',
+      'Fourteen tasks? An impressive attempt to fit a working week into a Tuesday. Pick three priorities before your calendar files a complaint.',
+      'Rank your tasks by impact and urgency. Complete the three highest-impact tasks first. Delegate, automate or postpone the rest.',
+      'Let’s explore why your list contains 14 tasks. Are they equally important, or are you confusing being busy with making progress?',
+      'Forget the traditional to-do list. What if you could automate five tasks, combine four and eliminate two entirely?',
+      'Choose three priorities. Schedule them. Postpone the rest.'
+    ];
+    const symbols=['◇','☕','◎','▤','✦','ϟ'];
+    section(body,'01. Choose a personality');
+    const choices=el(body,'div','','personality-grid');
+    let selected=0;
+    const buttons=prompts.map(([name],i)=>{
+      const b=action(choices,'',()=>select(i),'personality-choice personality-'+i);
+      el(b,'span',symbols[i],'personality-symbol');el(b,'strong',name);b.setAttribute('aria-pressed','false');return b;
+    });
+    section(body,'02. See the difference');
+    const question=el(body,'div','','personality-question');
+    el(question,'small','YOUR ORIGINAL QUESTION','eyebrow');
+    el(question,'p','I have 14 tasks to finish tomorrow. What should I do?');
+    const before=el(body,'div','','personality-before');
+    el(before,'small','BEFORE — WITHOUT PERSONALITY PROMPT','eyebrow');
+    el(before,'p','Start by making a list of your tasks. Prioritise them based on urgency and importance, allocate time for each task, take regular breaks and adjust your schedule as needed.');
+    el(body,'p','↓  Apply personality prompt','personality-transition');
+    const after=el(body,'div','','personality-after');after.setAttribute('aria-live','polite');
+    section(body,'03. Make it yours');
+    const tools=el(body,'div','','personality-tools');
+    copy(tools,'Copy Personality Prompt',()=>prompts[selected][1]).classList.add('primary-action');
+    const full=details(tools,'View personality prompt');
+    const promptText=el(full,'p','','prompt');
+    const guide=el(body,'div','','personality-guide');
+    el(guide,'h3','Choose your AI assistant');
+    const assistants=el(guide,'div','','personality-assistants');
+    links.forEach(([name,url],i)=>{const a=link(assistants,'',url,'personality-assistant');el(a,'span',['GPT','C','M'][i],'assistant-monogram');el(a,'strong',name);el(a,'span','↗')});
+    el(guide,'h4','How to use');
+    const steps=el(guide,'ol');['Copy your chosen personality prompt.','Open your favourite AI assistant.','Paste the prompt into a new chat and start talking.'].forEach(t=>el(steps,'li',t));
+    el(guide,'p','For ongoing use, add it to your personalisation settings where supported.','note');
+    el(body,'p','Illustrative responses. Actual AI responses may vary.','note center');
+    el(body,'p','✦ Same prompt. Different AI. Your choice. ✦','personality-footer');
+    function select(i){
+      selected=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      after.className='personality-after personality-accent-'+i;after.replaceChildren();
+      el(after,'small','AFTER — WITH PERSONALITY PROMPT','eyebrow');
+      el(after,'h3',symbols[i]+'  '+prompts[i][0]);el(after,'p',examples[i]);
+      promptText.textContent=prompts[i][1];full.open=false;
+    }
+    select(0);return;
   }
   if(n===4){glossary(body);return}
   if(n===2){radar(body,links,prompts);return}
