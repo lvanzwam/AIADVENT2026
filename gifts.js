@@ -6,6 +6,7 @@ import {radar} from './radar.js';
 import {quiz} from './quiz.js';
 
 const subtitles={
+  16:'One you. Three lives. Infinite possibilities.',
   21:'Your past is about to testify.',
   17:'Your imagination. Brought to life with AI.',
   1:'A little digital companion with a big personality.',13:'Three spreadsheet tools and three prompts for the work already on your desk.',14:'Same AI. Different personality.',
@@ -74,6 +75,17 @@ export function renderGift(root,modal,n,data,{preview}){
   const body=el(root,'div','','gift-body');
   if(!data){el(body,'p','This gift is still being prepared. Return to this door for its reveal.');return}
   const [,links,prompts]=data;
+  if(n===16){
+    const lights=el(head,'div','','sketch-lights');lights.setAttribute('aria-hidden','true');head.insertBefore(lights,title);for(let i=0;i<11;i++)el(lights,'i');
+    const art=el(head,'img','','parallel-art');art.src='./assets/parallel-universe.svg';art.alt='Three illustrated example film posters: The Inventor, The Artist and The Explorer';
+    el(body,'p','What if your life had taken a completely different turn? Discover three alternative versions of yourself, brought to life through cinematic stories and personalised movie posters.');
+    section(body,'Your ticket to another reality');const steps=el(body,'ol');['Copy the magic prompt.','Answer three creative questions.','Discover your three parallel lives.'].forEach(s=>el(steps,'li',s));
+    copy(body,'✦ Copy Magic Prompt',prompts[0][1]).classList.add('parallel-copy');
+    const full=details(body,'View full prompt');el(full,'p',prompts[0][1],'prompt');
+    const nav=el(body,'div','','sketch-assistants');links.forEach(([name,url])=>link(nav,name,url));
+    el(body,'p','Image-generation capabilities required. Claude may require a separate image tool.','note');
+    el(body,'p','Somewhere in another universe, your story is just beginning.','parallel-ending');return;
+  }
   if(n===21){
     const lights=el(head,'div','','sketch-lights');lights.setAttribute('aria-hidden','true');head.insertBefore(lights,title);for(let i=0;i<11;i++)el(lights,'i');
     const art=el(body,'img','','memory-archive-art');art.src='./assets/memory-archive.svg';art.alt='Christmas detective archive with letters, magnifying glass and True or False cards';
