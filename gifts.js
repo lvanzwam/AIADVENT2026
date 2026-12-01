@@ -6,6 +6,7 @@ import {radar} from './radar.js';
 import {quiz} from './quiz.js';
 
 const subtitles={
+  21:'Your past is about to testify.',
   17:'Your imagination. Brought to life with AI.',
   1:'A little digital companion with a big personality.',13:'Three spreadsheet tools and three prompts for the work already on your desk.',14:'Same AI. Different personality.',
   2:'Your weekly briefing on AI laws, safety and deadlines.',3:'Give a meeting assistant its instructions, calendar tools and permissions.',
@@ -73,6 +74,18 @@ export function renderGift(root,modal,n,data,{preview}){
   const body=el(root,'div','','gift-body');
   if(!data){el(body,'p','This gift is still being prepared. Return to this door for its reveal.');return}
   const [,links,prompts]=data;
+  if(n===21){
+    const lights=el(head,'div','','sketch-lights');lights.setAttribute('aria-hidden','true');head.insertBefore(lights,title);for(let i=0;i<11;i++)el(lights,'i');
+    const art=el(body,'img','','memory-archive-art');art.src='./assets/memory-archive.svg';art.alt='Christmas detective archive with letters, magnifying glass and True or False cards';
+    el(body,'p','Rediscover forgotten opinions, hilarious remarks and unexpected moments from your own chat history.');
+    const demo=el(body,'div','','memory-demo');el(demo,'small','ILLUSTRATIVE EXAMPLE · NOT YOUR CHAT HISTORY');el(demo,'h3','Did I once call my coffee machine a better colleague than my laptop?');
+    const choices=el(demo,'div','','memory-choices');const answer=el(demo,'p','','note');answer.hidden=true;
+    for(const word of ['TRUE','FALSE'])action(choices,word,()=>{answer.hidden=false;answer.textContent='This is a fictional example. In your own game, AI reveals the real evidence, original quote, chat title and date when available.'});
+    section(body,'How it works');const steps=el(body,'ol');['Copy the magic prompt.','Open an AI assistant with access to your previous conversations.','Answer 15 questions, uncover the evidence and earn your personal award.'].forEach(s=>el(steps,'li',s));
+    copy(body,'✦ Copy Magic Prompt',prompts[0][1]).classList.add('memory-copy');const full=details(body,'View full prompt');el(full,'p',prompts[0][1],'prompt');
+    const nav=el(body,'div','','sketch-assistants');links.forEach(([name,url])=>link(nav,name,url));
+    el(body,'p','History access varies by assistant and settings. If older chats are unavailable, share selected excerpts. Never assume a quote or date is verified.','note');return;
+  }
   if(n===17){
     const lights=el(head,'div','','sketch-lights');lights.setAttribute('aria-hidden','true');head.insertBefore(lights,title);for(let i=0;i<11;i++)el(lights,'i');
     el(body,'p','Turn any drawing into a beautiful, realistic artwork — complete with your original sketch and its AI transformation.');
