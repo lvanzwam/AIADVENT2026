@@ -75,7 +75,7 @@ export function renderGift(root,modal,n,data,{preview}){
   if(n===1){
     const preview=el(body,'div','','cards');
     for(const [icon,name] of [['🐉','Pixel dragon'],['🐈','Playful cat'],['🦊','Cozy fox']]){const c=el(preview,'div','','resource');el(c,'span',icon).style.fontSize='3rem';el(c,'strong',name)}
-    el(body,'p','Lite Edition · No coding · No API');
+    el(body,'p','Interactive AI Pet · No coding · Works offline');
     section(body,'How it works');
     const steps=el(body,'ol');['Copy the magic prompt and open ChatGPT.','Answer five questions to personalize your pet.','Save the generated HTML file and open it in your browser.'].forEach(t=>el(steps,'li',t));
     const d=details(body,'The Magic Prompt');el(d,'p',prompts[0][1],'prompt');copy(body,'Copy Prompt',prompts[0][1]);cards(body,links);
