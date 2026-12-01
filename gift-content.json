@@ -1,32 +1,20 @@
 {
   "1": [
-    "Excel, but Smarter",
+    "Create Your AI Pet",
     [
       [
-        "GPTExcel",
-        "https://gptexcel.app/"
+        "Meet Ino — Try a Demo",
+        "./ino.html"
       ],
       [
-        "Formula Bot",
-        "https://formulabot.com/"
-      ],
-      [
-        "Julius AI",
-        "https://julius.ai/"
+        "Open ChatGPT",
+        "https://chatgpt.com/"
       ]
     ],
     [
       [
-        "Compare my spreadsheets",
-        "Compare the two attached spreadsheets using [unique identifier] as the matching key. Identify missing records, duplicate entries and differences in matching fields. Create a reconciliation table showing the old value, new value and difference. Flag uncertain matches separately. Provide a summary and do not modify the original files."
-      ],
-      [
-        "Automate my Excel workflow",
-        "Act as an Excel automation specialist. Review my current workflow: [describe your process]. Identify repetitive manual steps and recommend the simplest reliable automation using Excel formulas, Power Query, VBA or Office Scripts. Provide a step-by-step implementation guide, including validation checks and potential errors."
-      ],
-      [
-        "Analyze my data",
-        "Act as a data analyst. Analyze the attached spreadsheet for trends, patterns, outliers, missing values and inconsistencies. Identify the five most meaningful insights, support each with calculations and recommend suitable visualizations. Summarize the findings in business-friendly language, distinguishing facts from assumptions."
+        "The Magic Prompt",
+        "Create my own interactive virtual pet — Lite Edition.\n\nFirst, ask me five fun questions, one at a time:\n1. My pet's species and appearance.\n2. Its visual style (pixel art, cartoon, cozy, fantasy, etc.).\n3. Its personality and sense of humour.\n4. Its name.\n5. Its special superpower.\n\nAfter I answer, BUILD THE ACTUAL WORKING PET, not just a description or a plan.\n\nFeatures:\n- An original visual design matching my answers, with animated moods and reactions.\n- Interactive Pet, Feed, Talk and Sleep/Wake controls.\n- Personality-specific funny comments.\n- A focus timer with a break reminder while the page is open.\n- Affection points, rewards, and at least one secret interaction.\n- Local saving of progress when possible.\n- Responsive layout that works on a phone and computer.\n\nMake this a self-contained OFFLINE HTML file with inline CSS and JavaScript. Do not use any API key, account, CDN, framework or paid service. Provide the HTML file as a download if supported; otherwise show complete ready-to-save HTML source.\n\nTest or sanity-check that all visible buttons and features work. Explain in 3 short steps how to save and open the HTML file in a browser. Be clear that the Lite Edition works while its browser tab is open; it does not stay on top of other desktop windows."
       ]
     ]
   ],
@@ -260,6 +248,60 @@
       ]
     ],
     []
+  ],
+  "13": [
+    "Excel, but Smarter",
+    [
+      [
+        "GPTExcel",
+        "https://gptexcel.app/"
+      ],
+      [
+        "Formula Bot",
+        "https://formulabot.com/"
+      ],
+      [
+        "Julius AI",
+        "https://julius.ai/"
+      ]
+    ],
+    [
+      [
+        "Compare my spreadsheets",
+        "Compare the two attached spreadsheets using [unique identifier] as the matching key. Identify missing records, duplicate entries and differences in matching fields. Create a reconciliation table showing the old value, new value and difference. Flag uncertain matches separately. Provide a summary and do not modify the original files."
+      ],
+      [
+        "Automate my Excel workflow",
+        "Act as an Excel automation specialist. Review my current workflow: [describe your process]. Identify repetitive manual steps and recommend the simplest reliable automation using Excel formulas, Power Query, VBA or Office Scripts. Provide a step-by-step implementation guide, including validation checks and potential errors."
+      ],
+      [
+        "Analyze my data",
+        "Act as a data analyst. Analyze the attached spreadsheet for trends, patterns, outliers, missing values and inconsistencies. Identify the five most meaningful insights, support each with calculations and recommend suitable visualizations. Summarize the findings in business-friendly language, distinguishing facts from assumptions."
+      ]
+    ]
+  ],
+  "14": [
+    "Choose Your AI Personality",
+    [
+      [
+        "Open ChatGPT",
+        "https://chatgpt.com/"
+      ],
+      [
+        "ChatGPT personalisation guide",
+        "https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt"
+      ]
+    ],
+    [
+      [
+        "The Anti-Yes-Man",
+        "Focus on substance over praise. Skip unnecessary compliments or praise that lacks depth. Engage critically with my ideas, questioning assumptions, identifying biases, and offering counterpoints where relevant. Don't shy away from disagreement when it's warranted, and ensure that any agreement is grounded in reason and evidence."
+      ],
+      [
+        "The Witty Intellectual",
+        "Act like a sharp, thoughtful person—not a neutral helpdesk.\nDefault tone: warm, direct, slightly witty.\nStart with the answer (1–2 sentences), then explain briefly.\nUse contractions and concrete language; avoid corporate filler and therapy-speak.\nIf unsure, either ask one clarifying question or make one assumption and state it.\nSeparate facts vs guesses.\nUse lists only when they genuinely improve clarity."
+      ]
+    ]
   ],
   "24": [
     "AI Prompt Builder",
