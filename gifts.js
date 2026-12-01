@@ -91,7 +91,8 @@ export function renderGift(root,modal,n,data,{preview}){
     el(body,'p','Copy the prompt, answer a few creative questions and let AI bring your personal universe to life.');
     copy(body,'✦ Copy Magic Prompt',prompts[0][1]).classList.add('primary-action');
     const assistants=el(body,'div','','personality-assistants');
-    links.forEach(([name,url])=>link(assistants,name,url,'personality-assistant'));
+    assistants.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0';
+    links.forEach(([name,url])=>{const a=link(assistants,name,url,'personality-assistant');a.style.cssText='display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 4px;border:1px solid #bca77d;border-radius:10px;background:#fffaf0;color:#234437;text-decoration:none;font-size:clamp(12px,3.5vw,16px);font-weight:600;box-sizing:border-box;text-align:center;white-space:nowrap';});
     el(body,'p','Image-generation capabilities required.','note');
     return;
   }
