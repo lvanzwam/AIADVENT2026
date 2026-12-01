@@ -1,7 +1,7 @@
 import {agentWorkshop,slideWorkshop,skillWorkshop} from './workshop.js';
 import {el,action,link,cards,details,prompt,section,copy} from './ui.js';
 import {settings} from './settings.js';
-import {builder} from './builder.js';
+import {builder} from './builder.js?v=finale2026';
 import {radar} from './radar.js';
 import {quiz} from './quiz.js';
 
@@ -13,7 +13,7 @@ const subtitles={
   7:'Personalize your AI, get better answers and make it work the way you do.',
   8:'Teach once. Reuse anytime.',9:'Find a repeatable task worth turning into a skill.',
   10:'Build a study session around one question at a time.',11:'Turn a few writing samples into reusable instructions.',
-  12:'Real AI stories. Unexpected answers.',15:'Your interests. Your stories. Your very own edition.',24:'Create a tailored prompt for your next task.'
+  12:'Real AI stories. Unexpected answers.',15:'Your interests. Your stories. Your very own edition.',24:'Think smarter. Prompt better. A Christmas special.'
 };
 const terms=[
  ['LLM','Large language model','Generates and interprets language.','Draft a reply to a customer’s question.'],
