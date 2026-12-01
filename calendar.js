@@ -11,7 +11,6 @@ const seen = n => get('day.'+n) === 'yes' || sessionSeen.has(n);
 const sessionSeen = new Set();
 const doors=document.querySelector('#doors'), modal=document.querySelector('dialog'), content=document.querySelector('#content');
 let active=null, opening, toastTimer;
-function track(name){try {window.umami?.track(name)} catch {}}
 function notify(msg) {
   const box=document.querySelector('#toast'); box.textContent=msg;box.classList.add('visible');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('visible'),5000);
@@ -36,7 +35,7 @@ else secret.onclick=e=>{e.preventDefault();notify('The LinkedIn profile link wil
 document.querySelector('#access').onsubmit=e=>{
   e.preventDefault();const input=document.querySelector('#code'), code=input.value.trim().toUpperCase();
   if(![config.promoCode,local&&config.localTestCode].filter(Boolean).map(s=>s.toUpperCase()).includes(code)){notify('That code didn’t match. Check the code in your LinkedIn message.');input.select();return}
-  early=true;save('early','yes');track('Early access activated');input.value='';update();notify('All 24 doors unlocked!');
+  early=true;save('early','yes');input.value='';update();notify('All 24 doors unlocked!');
 };
 const snow=document.querySelector('#snow'), snowToggle=document.querySelector('#snow-toggle');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -88,7 +87,7 @@ function makeDoor(n,gifts){
     if(active)return;
     if(!available(n)){notify('Door '+n+' opens on December '+n+', 2026.');return}
     active=btn;btn.classList.add('opening');shimmer(btn);
-    opening=setTimeout(()=>{renderGift(content,modal,n,gifts[n],{preview,notify});modal.showModal();track('Gift '+String(n).padStart(2,'0')+' opened');shimmer(document.querySelector('.paper'));modal.scrollTop=0;if(gifts[n]){sessionSeen.add(n);save('day.'+n,'yes')}update()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:580);
+    opening=setTimeout(()=>{renderGift(content,modal,n,gifts[n],{preview,notify});modal.showModal();shimmer(document.querySelector('.paper'));modal.scrollTop=0;if(gifts[n]){sessionSeen.add(n);save('day.'+n,'yes')}update()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:580);
   };doors.append(btn);
 }
 try {
@@ -102,13 +101,3 @@ try {
   }
   window.addEventListener('hashchange',openReview);openReview();
 } catch {notify('The gifts could not load. Refresh to try again.')}
-if(config.analyticsToken && !local){
-  const script=document.createElement('script');script.defer=true;script.src='https://static.cloudflareinsights.com/beacon.min.js';
-  script.dataset.cfBeacon=JSON.stringify({token:config.analyticsToken});document.head.append(script);
-}
-
-if(config.umamiWebsiteId && !local){
-  const script=document.createElement('script');
-  script.defer=true;script.src=config.umamiScriptUrl;script.dataset.websiteId=config.umamiWebsiteId;
-  document.head.append(script);
-}
