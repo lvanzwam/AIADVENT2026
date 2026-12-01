@@ -6,7 +6,7 @@ import {radar} from './radar.js';
 import {quiz} from './quiz.js';
 
 const subtitles={
-  1:'Three spreadsheet tools and three prompts for the work already on your desk.',
+  1:'A little digital companion with a big personality.',13:'Three spreadsheet tools and three prompts for the work already on your desk.',14:'Same AI. Different personality.',
   2:'Your weekly briefing on AI laws, safety and deadlines.',3:'Give a meeting assistant its instructions, calendar tools and permissions.',
   4:'Turn over a card to see what the term means in practice.',5:'A response style that helps you take one manageable step.',
   6:'Turn a report, a rough idea or an existing deck into a clearer presentation.',
@@ -72,13 +72,29 @@ export function renderGift(root,modal,n,data,{preview}){
   const body=el(root,'div','','gift-body');
   if(!data){el(body,'p','This gift is still being prepared. Return to this door for its reveal.');return}
   const [,links,prompts]=data;
+  if(n===1){
+    const preview=el(body,'div','','cards');
+    for(const [icon,name] of [['🐉','Pixel dragon'],['🐈','Playful cat'],['🦊','Cozy fox']]){const c=el(preview,'div','','resource');el(c,'span',icon).style.fontSize='3rem';el(c,'strong',name)}
+    el(body,'p','Lite Edition · No coding · No API');
+    section(body,'How it works');
+    const steps=el(body,'ol');['Copy the magic prompt and open ChatGPT.','Answer five questions to personalize your pet.','Save the generated HTML file and open it in your browser.'].forEach(t=>el(steps,'li',t));
+    const d=details(body,'The Magic Prompt');el(d,'p',prompts[0][1],'prompt');copy(body,'Copy Prompt',prompts[0][1]);cards(body,links);
+    el(body,'p','The demo runs locally with scripted reactions, not live AI. Keep the tab open for reminders.','note');return
+  }
+  if(n===14){
+    el(body,'p','Try one prompt in a new chat, or add it to your personalization instructions.');
+    const row=el(body,'div','','reply-pair');
+    const examples=['What evidence supports that assumption? Here is a counterargument worth considering.','An ambitious plan. Your calendar, however, may have a few objections.'];
+    prompts.forEach(([name,value],i)=>{const c=el(row,'section');el(c,'h3',name);el(c,'p',i===0?'Challenges assumptions and avoids automatic agreement.':'Thoughtful, direct conversation with a little wit.');copy(c,'Copy Prompt',value);el(details(c,'View prompt'),'p',value,'prompt');el(details(c,'View example'),'p',examples[i])});
+    cards(body,links);el(body,'p','Illustrative examples. Original community attribution has not been independently verified.','note');return
+  }
   if(n===4){glossary(body);return}
   if(n===2){radar(body,links,prompts);return}
   if(n===5){calm(body,links,prompts);return}
   if(n===8){skillWorkshop(body,links);return}
   if(n===24){builder(body);return}
   if(n===12){quiz(body,preview);link(body,links[0][0]+' ↗',links[0][1]);return}
-  if(n===1){cards(body,links,['Build formulas and scripts','Spreadsheets and reports · now BetterAnalyst','Analyze and visualize your data']);section(body,'Choose a spreadsheet prompt')}
+  if(n===13){cards(body,links,['Build formulas and scripts','Spreadsheets and reports · now BetterAnalyst','Analyze and visualize your data']);section(body,'Choose a spreadsheet prompt')}
   else if(n===3){agentWorkshop(body,links,prompts);return}
   else if(n===6){slideWorkshop(body,links,prompts);return}
   else if(n===7){settings(body);section(body,'Make it personal');cards(details(body,'Platform help centers'),links)}
@@ -92,5 +108,5 @@ export function renderGift(root,modal,n,data,{preview}){
     el(body,'p','The style-guide prompt is ready to use. Further examples are in preparation.','note');
   }else if(links.length)cards(body,links);
   prompts.forEach(p=>prompt(body,p));
-  if(n===1)el(body,'p','Verify calculations against your source data. Remove confidential information before sharing a workbook.','note');
+  if(n===13)el(body,'p','Verify calculations against your source data. Remove confidential information before sharing a workbook.','note');
 }
