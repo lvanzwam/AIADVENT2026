@@ -361,6 +361,29 @@
     [],
     []
   ],
+  "21": [
+    "Did I Really Say That?",
+    [
+      [
+        "ChatGPT",
+        "https://chatgpt.com/"
+      ],
+      [
+        "Copilot",
+        "https://copilot.microsoft.com/"
+      ],
+      [
+        "Claude",
+        "https://claude.ai/"
+      ]
+    ],
+    [
+      [
+        "Magic Prompt",
+        "# Did I Really Say That?\n\nTurn my conversation history into a hilarious, deeply personalised True or False game.\n\nAct as a witty detective, conversation archaeologist and game show host investigating the things I have actually said.\n\n## Dig into my past\n\nExplore the deepest and oldest conversation history you can genuinely access. Do not focus primarily on my most recent chats.\n\nLook beyond tasks, instructions and requests. Focus on me as a person and how I communicate.\n\nSearch for:\n- Unexpected, funny or memorable things I have said.\n- Forgotten opinions and spontaneous observations.\n- Unusual questions that reveal my curiosity.\n- Dramatic reactions, complaints and expressions of excitement.\n- Funny contradictions and changes of opinion over time.\n- Recurring phrases and distinctive communication habits.\n- Conversations that took an unexpected turn.\n- Random thoughts that appeared completely out of nowhere.\n- Things I confidently claimed but might no longer remember.\n- Surprisingly specific comments buried in older conversations.\n\nPrioritise spontaneous remarks and genuine conversational moments over formal prompts, work assignments and instructions to AI.\n\n## Create the game\n\nPrepare 15 personalised True or False questions.\n\nUse a mixture of:\n- Did I really say that? — authentic or cleverly altered quotes.\n- Was that really my opinion? — surprising past statements.\n- Did that conversation actually happen? — unusual conversational moments.\n- Did I change my mind? — documented contradictions or changes of perspective.\n- Is that really my habit? — recurring expressions and communication patterns.\n\nMake false statements convincing by subtly changing real quotes, details or contexts.\n\nAvoid obvious questions about recent projects or straightforward requests.\n\nThe best questions should make me laugh, hesitate or think: \"Wait, did I actually say that?\"\n\n## Game rules\n\nPresent one question at a time and wait for my True or False answer.\n\nAfter each answer, reveal:\n- Whether I was correct.\n- What I actually said.\n- The original quote, in its original language, whenever available.\n- The conversation title and date, when verifiable.\n- A brief explanation of the context.\n- A witty, playful comment.\n- My current score.\n\nNever fabricate original quotes, conversation titles, dates or personal memories.\n\nClearly distinguish exact quotations from paraphrased memories. If you cannot verify a detail, acknowledge the limitation or choose another question.\n\nAvoid sensitive or deeply personal subjects. Keep the humour playful rather than cruel.\n\n## The grand finale\n\nGive me a personalised humorous award based on my actual communication habits, memorable expressions and quiz performance.\n\nReveal my three most entertaining conversational patterns, supported by genuine examples.\n\nSurprise me with something I have probably forgotten.\n\nUse English throughout the game, except for authentic quotations in their original language. If you cannot access enough verified history, ask for older chat excerpts rather than inventing evidence.\n\nStart immediately with question one."
+      ]
+    ]
+  ],
   "22": [
     "My 2026 — The Hidden Universe",
     [
