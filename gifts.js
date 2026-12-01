@@ -81,6 +81,20 @@ export function renderGift(root,modal,n,data,{preview}){
     const d=details(body,'The Magic Prompt');el(d,'p',prompts[0][1],'prompt');copy(body,'Copy Prompt',prompts[0][1]);cards(body,links);
     el(body,'p','The demo runs locally with scripted reactions, not live AI. Keep the tab open for reminders.','note');return
   }
+  if(n===22){
+    const hero=el(body,'div','','hidden-universe-hero');
+    const img=el(hero,'img');img.src='./hidden-universe.svg';img.alt='Original illustration of a miniature winter city inside a golden glass ornament';img.style.cssText='display:block;width:100%;height:auto;border-radius:12px';
+    const tagline=el(hero,'p','One artwork. A thousand memories.');tagline.style.cssText='text-align:center;font-style:italic;color:#a27a40';
+    el(body,'p','Turn your 2026 into a spectacular personalised artwork filled with hidden memories, meaningful objects and secret details inspired by your real life.');
+    el(body,'p','Explore your universe, solve hidden-object riddles and rediscover your year through art.');
+    section(body,'How to use');
+    el(body,'p','Copy the prompt, answer a few creative questions and let AI bring your personal universe to life.');
+    copy(body,'✦ Copy Magic Prompt',prompts[0][1]).classList.add('primary-action');
+    const assistants=el(body,'div','','personality-assistants');
+    links.forEach(([name,url])=>link(assistants,name,url,'personality-assistant'));
+    el(body,'p','Image-generation capabilities required.','note');
+    return;
+  }
   if(n===15){
     // A compact editorial gift: festive cover, three instructions, outcome and one full prompt.
     const magazine=el(body,'section','','magazine-gift');
