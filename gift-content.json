@@ -333,6 +333,29 @@
       ]
     ]
   ],
+  "17": [
+    "From Sketch to Reality",
+    [
+      [
+        "ChatGPT",
+        "https://chatgpt.com/"
+      ],
+      [
+        "Copilot",
+        "https://copilot.microsoft.com/"
+      ],
+      [
+        "Claude",
+        "https://claude.ai/"
+      ]
+    ],
+    [
+      [
+        "Magic Prompt",
+        "# From Sketch to Reality\n\nTransform my uploaded sketch into a stunning, professionally designed visual presentation that brings my imagination to life.\n\nCreate one beautiful composition featuring:\n\n- My original sketch, displayed in a decorative frame and labelled \"Your Sketch\".\n- A large, photorealistic transformation of my drawing.\n- An elegant visual connection between the original sketch and the finished artwork, such as a hand-drawn arrow or magical transition.\n- The title \"From Sketch to Reality\".\n- The subtitle \"Your imagination. Brought to life with AI.\"\n\nPreserve the original idea, composition, expressions, poses, proportions and distinctive details. Pay particular attention to facial expressions and whether eyes are open or closed.\n\nIf important elements are unclear, ask me before making major creative decisions.\n\nEnhance the artwork with realistic materials, textures, lighting, depth and atmosphere.\n\nDesign the overall presentation like a premium creative poster, with beautiful typography, decorative details and a harmonious colour palette inspired by the drawing itself.\n\nKeep my original sketch recognisable and unchanged.\n\nGenerate the actual finished image, not just a description or an image-generation prompt.\n\nAllow me to request specific corrections without redesigning the entire composition."
+      ]
+    ]
+  ],
   "19": [
     "The AI Mistake Files",
     [],
