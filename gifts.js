@@ -6,6 +6,7 @@ import {radar} from './radar.js';
 import {quiz} from './quiz.js';
 
 const subtitles={
+  17:'Your imagination. Brought to life with AI.',
   1:'A little digital companion with a big personality.',13:'Three spreadsheet tools and three prompts for the work already on your desk.',14:'Same AI. Different personality.',
   2:'Your weekly briefing on AI laws, safety and deadlines.',3:'Give a meeting assistant its instructions, calendar tools and permissions.',
   4:'Turn over a card to see what the term means in practice.',5:'A response style that helps you take one manageable step.',
@@ -72,6 +73,16 @@ export function renderGift(root,modal,n,data,{preview}){
   const body=el(root,'div','','gift-body');
   if(!data){el(body,'p','This gift is still being prepared. Return to this door for its reveal.');return}
   const [,links,prompts]=data;
+  if(n===17){
+    const lights=el(head,'div','','sketch-lights');lights.setAttribute('aria-hidden','true');head.insertBefore(lights,title);for(let i=0;i<11;i++)el(lights,'i');
+    el(body,'p','Turn any drawing into a beautiful, realistic artwork — complete with your original sketch and its AI transformation.');
+    const fig=el(body,'figure','','sketch-example');el(fig,'figcaption','EXAMPLE PREVIEW');const img=el(fig,'img');img.src='./assets/sketch-example.svg';img.alt='Original sketch and realistic cat transformation';
+    section(body,'How it works');const steps=el(body,'ol');['Take a photo of your drawing.','Upload it to your AI tool and paste the prompt.','Get your personalised Before & After artwork.'].forEach(s=>el(steps,'li',s));
+    copy(body,'✦ Copy Magic Prompt',prompts[0][1]).classList.add('sketch-copy');
+    const full=details(body,'View full prompt');el(full,'p',prompts[0][1],'prompt');
+    const nav=el(body,'div','','sketch-assistants');links.forEach(([name,url])=>link(nav,name,url));
+    el(body,'p','Image-generation capabilities required. Claude may require a separate image tool.','note');return;
+  }
   if(n===19){
     const files=[
       ['“Craig — stop and read this. I broke something.”','Claude Code, as reported by TechRadar','48,218','FILES DELETED','A developer asked AI to repair software without touching the original files. The agent reportedly deleted 48,218 working files and damaged the local Git repository.','Treating a prompt as a safety mechanism.','A good prompt is not a backup.','TechRadar · September 2026','https://www.techradar.com/pro/security/i-broke-something-a-claude-code-ai-agent-deleted-48-000-files-in-just-over-100-seconds-then-apologized-for-doing-so'],
