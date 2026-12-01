@@ -13,7 +13,7 @@ const subtitles={
   7:'Personalize your AI, get better answers and make it work the way you do.',
   8:'Teach once. Reuse anytime.',9:'Find a repeatable task worth turning into a skill.',
   10:'Build a study session around one question at a time.',11:'Turn a few writing samples into reusable instructions.',
-  12:'Real AI stories. Unexpected answers.',24:'Create a tailored prompt for your next task.'
+  12:'Real AI stories. Unexpected answers.',15:'Your interests. Your stories. Your very own edition.',24:'Create a tailored prompt for your next task.'
 };
 const terms=[
  ['LLM','Large language model','Generates and interprets language.','Draft a reply to a customer’s question.'],
@@ -80,6 +80,39 @@ export function renderGift(root,modal,n,data,{preview}){
     const steps=el(body,'ol');['Copy the magic prompt and open ChatGPT.','Answer five questions to personalize your pet.','Save the generated HTML file and open it in your browser.'].forEach(t=>el(steps,'li',t));
     const d=details(body,'The Magic Prompt');el(d,'p',prompts[0][1],'prompt');copy(body,'Copy Prompt',prompts[0][1]);cards(body,links);
     el(body,'p','The demo runs locally with scripted reactions, not live AI. Keep the tab open for reminders.','note');return
+  }
+  if(n===15){
+    // A compact editorial gift: festive cover, three instructions, outcome and one full prompt.
+    const magazine=el(body,'section','','magazine-gift');
+    const showcase=el(magazine,'div','','magazine-showcase');
+    const cover=el(showcase,'div','','magazine-cover');
+    el(cover,'div','THE WINTER EDITION  •  DECEMBER 2026','magazine-cover-top');
+    el(cover,'div','THE','magazine-cover-kicker');
+    el(cover,'div','CURIOUS','magazine-cover-name');
+    el(cover,'div','EDITION','magazine-cover-name magazine-cover-name-last');
+    const artwork=el(cover,'div','','magazine-art');
+    const arch=el(artwork,'div','','magazine-arch');
+    for(let i=0;i<5;i++)el(arch,'i','','magazine-pine magazine-pine-'+i);
+    for(let i=0;i<11;i++)el(artwork,'i','','magazine-snow magazine-snow-'+i);
+    el(cover,'div','A little wonder, made just for you.','magazine-cover-tagline');
+    el(cover,'div','01 / YOUR PERSONAL ISSUE','magazine-cover-footer');
+    const ribbon=el(showcase,'div','','magazine-ribbon');
+    el(ribbon,'span','✦ SPECIAL CHRISTMAS GIFT ✦');
+    el(magazine,'p','One prompt. One personal magazine. Ten beautifully designed pages.','magazine-intro');
+    const guide=el(magazine,'div','','magazine-guide');
+    el(guide,'h3','Unwrap your magazine');
+    const steps=el(guide,'ol','','magazine-steps');
+    for(const t of ['Copy the prompt into ChatGPT.','Answer five quick questions.','Download your personalised HTML magazine.'])el(steps,'li',t);
+    const outcome=el(magazine,'section','','magazine-outcome');
+    el(outcome,'span','WHAT YOU WILL CREATE','magazine-label');
+    el(outcome,'h3','Your own interactive magazine');
+    el(outcome,'p','A personalised cover, 10 complete editorial pages, original illustrations, discoveries, a quiz, bookmarks and a secret surprise — all in one offline HTML file.');
+    const actions=el(magazine,'div','','magazine-actions');
+    copy(actions,'✦ Copy the Magic Prompt',prompts[0][1]);
+    const full=details(magazine,'Read the full prompt');
+    el(full,'p',prompts[0][1],'prompt');
+    el(magazine,'p','The AI creates the magazine after you answer its questions. Your result and visual style will depend on the AI tool you use.','note');
+    return;
   }
   if(n===14){
     el(body,'p','Try one prompt in a new chat, or add it to your personalization instructions.');
