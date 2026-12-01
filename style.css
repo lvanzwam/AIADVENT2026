@@ -161,3 +161,48 @@ dialog[open]{animation:gift-reveal .38s cubic-bezier(.16,.85,.25,1) both}@keyfra
 @media(max-width:760px){.landscape{display:flex;flex-direction:column}.side-panel{position:static;order:1;padding:0;background:none;display:block}.side-panel .early{margin:8px 14px 12px;padding:17px;border-radius:14px}.early h2{font-size:1.55rem}.early p{font-size:.92rem}.mobile-intro{padding:22px 6vw 10px}.mobile-intro p{font-size:.93rem}.mobile-intro span{letter-spacing:.05em;font-size:.78rem}footer{padding-bottom:54px}.desktop-intro{display:none}dialog .gift-head,dialog:is(.day-1,.day-2,.day-3,.day-4,.day-5,.day-6,.day-7,.day-8,.day-24) .gift-head{padding:26px 34px 22px}dialog .gift-head:before{width:44px;height:30px}dialog .gift-head:after{width:55px;height:33px}dialog .gift-head .subtitle{font-size:.88rem}.close{width:34px;height:34px;margin:6px 6px -40px 0}}
 @media(prefers-reduced-motion:reduce){#snow{display:none!important}.door .flap,dialog[open],.gift-body .resource{animation:none!important;transition:none!important}}
 #snow-toggle{position:static;flex:none;box-shadow:none;margin:0}footer{padding-bottom:20px}dialog .gift-head:before,dialog:is(.day-1,.day-2,.day-3,.day-4,.day-6,.day-8,.day-24) .gift-head:before{inset:0 auto auto 0;mask-image:radial-gradient(ellipse at top left,#000 22%,transparent 80%)}dialog .gift-head:after,dialog:is(.day-1,.day-2,.day-3,.day-4,.day-5,.day-6,.day-8) .gift-head:after{inset:auto 0 0 auto;mask-image:radial-gradient(ellipse at top left,#000 22%,transparent 80%)}
+
+/* December 15 — the AI Magazine: a Christmas-edition editorial gift. */
+.day-15{--tone:#24543d;--ink:#193c31;--paper:#fbf4e7}
+.day-15 .gift-body{padding:0 0 28px}
+.day-15 .magazine-gift{padding:0 clamp(16px,4vw,36px);max-width:760px;margin:0 auto}
+.day-15 .magazine-showcase{position:relative;display:grid;place-items:center;min-height:370px;margin:0 calc(-1*clamp(16px,4vw,36px)) 20px;overflow:hidden;background:radial-gradient(circle at 50% 15%,#c9b58450,transparent 36%),radial-gradient(circle at 12% 90%,#8d3e4655,transparent 42%),linear-gradient(125deg,#173b30 0%,#285442 55%,#0f2c26 100%)}
+.day-15 .magazine-showcase:before,.day-15 .magazine-showcase:after{content:'✦   ·   ✧   ·   ✦   ·   ✧';position:absolute;pointer-events:none;color:#f6dfa3;opacity:.72;font:19px Georgia;letter-spacing:16px;top:15px;left:8px}
+.day-15 .magazine-showcase:after{top:auto;bottom:15px;left:auto;right:0;transform:rotate(180deg)}
+.day-15 .magazine-cover{position:relative;isolation:isolate;width:min(310px,72vw);min-height:346px;margin:25px auto;overflow:hidden;box-shadow:0 18px 34px #081c1580,8px 8px 0 #e7d5ad,10px 10px 0 #345441;border:2px solid #e8d5a1;background:radial-gradient(ellipse at 50% 90%,#4c6b59 0%,#102d25 75%);color:#faedce;text-align:center;padding:17px 17px 12px}
+.day-15 .magazine-cover:before{content:'';position:absolute;inset:8px;border:1px solid #e8cb885d;pointer-events:none}
+.day-15 .magazine-cover-top{position:relative;z-index:3;font-size:9px;letter-spacing:.2em;color:#e5c992}
+.day-15 .magazine-cover-kicker{position:relative;z-index:3;margin-top:12px;font:italic 16px Georgia;letter-spacing:.18em;color:#e7d0a6}
+.day-15 .magazine-cover-name{position:relative;z-index:3;font:500 clamp(31px,7vw,46px)/.95 Georgia,serif;letter-spacing:.025em;text-shadow:0 3px 4px #071a14b3}
+.day-15 .magazine-cover-name-last{font-size:clamp(38px,8vw,52px);font-style:italic;letter-spacing:-.03em;color:#e6c482}
+.day-15 .magazine-art{position:absolute;inset:0;z-index:1;overflow:hidden;background:radial-gradient(circle at 53% 45%,#f1cb8170 0 23px,transparent 24px),radial-gradient(ellipse at 50% 73%,#d4b77830,transparent 46%)}
+.day-15 .magazine-arch{position:absolute;left:13%;right:13%;bottom:42px;height:53%;border:1px solid #ddc1868f;border-radius:49% 49% 3px 3px/38% 38% 3px 3px;background:linear-gradient(180deg,#926e4766,#183f32ad 67%,#16372e);overflow:hidden}
+.day-15 .magazine-arch:before{content:'';position:absolute;left:-15%;bottom:-31px;width:130%;height:100px;border-radius:50%;background:#c9c6a9;box-shadow:0 -8px 0 #efe4c16e}
+.day-15 .magazine-arch:after{content:'';position:absolute;left:39%;top:12%;width:48px;height:48px;border-radius:50%;background:#f4d893aa;filter:blur(1px);box-shadow:0 0 25px #e6d3ad99}
+.day-15 .magazine-pine{position:absolute;z-index:2;bottom:31px;left:var(--left,30%);width:0;height:0;border-left:var(--tree,37px) solid transparent;border-right:var(--tree,37px) solid transparent;border-bottom:var(--height,128px) solid #254b3b;filter:drop-shadow(0 3px 2px #0f251b);transform:translateX(-50%)}
+.day-15 .magazine-pine-0{--left:10%;--tree:39px;--height:134px}
+.day-15 .magazine-pine-1{--left:37%;--tree:28px;--height:112px;border-bottom-color:#32614b}
+.day-15 .magazine-pine-2{--left:68%;--tree:39px;--height:143px;border-bottom-color:#1a4939}
+.day-15 .magazine-pine-3{--left:94%;--tree:25px;--height:92px;border-bottom-color:#44745b}
+.day-15 .magazine-pine-4{--left:52%;--tree:15px;--height:69px;border-bottom-color:#55816a}
+.day-15 .magazine-snow{position:absolute;z-index:2;top:var(--y,50%);left:var(--x,50%);height:3px;width:3px;background:#fff2d6;border-radius:50%;box-shadow:0 0 6px #fff3d4}
+.day-15 .magazine-snow-0{--x:10%;--y:20%}.day-15 .magazine-snow-1{--x:17%;--y:47%}.day-15 .magazine-snow-2{--x:29%;--y:32%}.day-15 .magazine-snow-3{--x:77%;--y:23%}.day-15 .magazine-snow-4{--x:84%;--y:62%}.day-15 .magazine-snow-5{--x:60%;--y:34%}.day-15 .magazine-snow-6{--x:44%;--y:56%}.day-15 .magazine-snow-7{--x:22%;--y:78%}.day-15 .magazine-snow-8{--x:71%;--y:75%}.day-15 .magazine-snow-9{--x:53%;--y:88%}.day-15 .magazine-snow-10{--x:92%;--y:40%}
+.day-15 .magazine-cover-tagline{position:absolute;z-index:4;bottom:26px;left:15px;right:15px;font:italic 14px Georgia;color:#f8eaca;text-shadow:0 2px 6px #102e25}
+.day-15 .magazine-cover-footer{position:absolute;z-index:4;bottom:9px;left:0;right:0;font:8px system-ui;letter-spacing:.2em;color:#edce9b}
+.day-15 .magazine-ribbon{position:absolute;top:26px;right:clamp(7px,11%,85px);z-index:4;transform:rotate(8deg);background:linear-gradient(130deg,#a84f53,#6e2536);border:1px solid #e5ba77;padding:8px 12px;box-shadow:0 5px 15px #0005;color:#ffefcf;font:bold 10px system-ui;letter-spacing:.11em}
+.day-15 .magazine-intro{text-align:center;font:italic 1.2rem/1.45 Georgia,serif;color:#31543f;margin:18px auto 24px;max-width:560px}
+.day-15 .magazine-guide,.day-15 .magazine-outcome{border:1px solid #d5bd85;border-radius:14px;background:linear-gradient(130deg,#fffdfa,#f6ead7);padding:16px 21px;margin:16px 0;box-shadow:0 4px 18px #3c382315}
+.day-15 .magazine-guide h3,.day-15 .magazine-outcome h3{margin:0 0 12px;font:1.55rem Georgia;color:#1b4230}
+.day-15 .magazine-steps{counter-reset:mag;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.day-15 .magazine-steps li{counter-increment:mag;display:flex;align-items:center;gap:12px;font-size:.95rem}
+.day-15 .magazine-steps li:before{content:counter(mag,decimal-leading-zero);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#24543d;color:#f8e8c1;font:600 .85rem Georgia}
+.day-15 .magazine-outcome{background:linear-gradient(120deg,#183c2e,#30634c);color:#fff3dd;border-color:#c49b5b}
+.day-15 .magazine-outcome h3{color:#f9e6bc;margin:6px 0}
+.day-15 .magazine-outcome p{margin:0;line-height:1.65}
+.day-15 .magazine-label{font-size:.72rem;letter-spacing:.16em;color:#eaca86;font-weight:700}
+.day-15 .magazine-actions{margin:22px 0 14px;text-align:center}
+.day-15 .gift-body .magazine-actions button{width:min(100%,420px);min-height:52px;font-weight:700;font-size:1.05rem;border-radius:28px;border:1px solid #d4ae6e;background:linear-gradient(115deg,#983e48,#751f33);box-shadow:0 6px 17px #77384d44}
+.day-15 .magazine-gift>details{margin-top:14px}
+.day-15 .magazine-gift>details .prompt{overflow-wrap:anywhere;white-space:pre-line}
+.day-15 .magazine-gift>.note{color:#627064;text-align:center;margin-top:16px}
+@media(max-width:600px){.day-15 .magazine-showcase{min-height:325px}.day-15 .magazine-cover{min-height:304px;width:245px}.day-15 .magazine-ribbon{top:12px;right:6px;font-size:8px;max-width:110px;text-align:center}.day-15 .magazine-cover-name{font-size:37px}.day-15 .magazine-cover-name-last{font-size:45px}.day-15 .magazine-cover-tagline{font-size:12px}}
