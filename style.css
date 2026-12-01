@@ -206,3 +206,23 @@ dialog[open]{animation:gift-reveal .38s cubic-bezier(.16,.85,.25,1) both}@keyfra
 .day-15 .magazine-gift>details .prompt{overflow-wrap:anywhere;white-space:pre-line}
 .day-15 .magazine-gift>.note{color:#627064;text-align:center;margin-top:16px}
 @media(max-width:600px){.day-15 .magazine-showcase{min-height:325px}.day-15 .magazine-cover{min-height:304px;width:245px}.day-15 .magazine-ribbon{top:12px;right:6px;font-size:8px;max-width:110px;text-align:center}.day-15 .magazine-cover-name{font-size:37px}.day-15 .magazine-cover-name-last{font-size:45px}.day-15 .magazine-cover-tagline{font-size:12px}}
+
+/* Day 14 — Christmas personality comparison. */
+.day-14{--tone:#254b36;--ink:#254334;--paper:#fbf2df}
+.day-14 .personality-intro{text-align:center;font:italic 1.15rem Georgia;color:#52634b}
+.day-14 .personality-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.day-14 .personality-choice{--pc:#783044;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:91px;text-align:left;background:var(--pc);color:#fff3dc;border:2px solid transparent;border-radius:12px;padding:13px 15px;position:relative}
+.day-14 .personality-1,.day-14 .personality-accent-1{--pc:#315640}.day-14 .personality-2,.day-14 .personality-accent-2{--pc:#344d69}.day-14 .personality-3,.day-14 .personality-accent-3{--pc:#80602f}.day-14 .personality-4,.day-14 .personality-accent-4{--pc:#684576}.day-14 .personality-5,.day-14 .personality-accent-5{--pc:#396863}
+.day-14 .personality-choice[aria-pressed=true]{border-color:#e4bd70;box-shadow:0 0 0 2px #c5a15e70}
+.day-14 .personality-choice[aria-pressed=true]:after{content:'✓';position:absolute;right:12px;top:10px;color:#f5d89d}
+.day-14 .personality-symbol{font:1.55rem Georgia;color:#f4d89d}.day-14 .personality-choice strong{font-size:.98rem}
+.day-14 .personality-question,.day-14 .personality-before,.day-14 .personality-after,.day-14 .personality-guide{border:1px solid #d8cdb7;border-radius:13px;padding:16px 18px;margin:12px 0;background:#fffdf7}
+.day-14 .personality-question{background:#eae1cf}.day-14 .personality-before .eyebrow{color:#716d62}.day-14 .personality-question p,.day-14 .personality-before p,.day-14 .personality-after p{margin:8px 0 0}
+.day-14 .personality-transition{text-align:center;color:#987443;font-weight:600;font-size:.88rem}
+.day-14 .personality-after{--pc:#783044;border:2px solid var(--pc)}.day-14 .personality-after.personality-accent-1{--pc:#315640}.day-14 .personality-after.personality-accent-2{--pc:#344d69}.day-14 .personality-after.personality-accent-3{--pc:#80602f}.day-14 .personality-after.personality-accent-4{--pc:#684576}.day-14 .personality-after.personality-accent-5{--pc:#396863}
+.day-14 .personality-after .eyebrow,.day-14 .personality-after h3{color:var(--pc)}.day-14 .personality-after h3{margin:8px 0;font-size:1.35rem}
+.day-14 .personality-tools>button{width:100%;min-height:46px}.day-14 .personality-tools details{margin:10px 0}
+.day-14 .personality-guide{background:#f8eedb;border-color:#d6bf91}.day-14 .personality-guide h3{margin:0 0 12px}.day-14 .personality-assistants{display:grid;gap:8px}
+.day-14 .personality-assistant{display:flex;align-items:center;gap:12px;padding:12px;background:#fffaf0;border:1px solid #d5bd8d;border-radius:10px;text-decoration:none}.day-14 .personality-assistant strong{flex:1}.day-14 .personality-assistant:hover{border-color:#927344;background:#fffdf7}.day-14 .assistant-monogram{display:grid;place-items:center;min-width:32px;height:32px;border-radius:8px;background:#254b36;color:#fff4db;font-size:.72rem;font-weight:700}.day-14 .personality-assistant:nth-child(2) .assistant-monogram{background:#a65f3e}.day-14 .personality-assistant:nth-child(3) .assistant-monogram{background:#344d69}
+.day-14 .personality-guide ol{padding-left:22px;margin:8px 0}.day-14 .personality-footer{text-align:center;color:#967744;font:italic .9rem Georgia}
+@media(max-width:480px){.day-14 .personality-choice{padding:10px;min-height:88px}.day-14 .personality-choice strong{font-size:.86rem}.day-14 .personality-question,.day-14 .personality-before,.day-14 .personality-after,.day-14 .personality-guide{padding:13px}.day-14 .personality-after .eyebrow,.day-14 .personality-before .eyebrow{font-size:.65rem}}
