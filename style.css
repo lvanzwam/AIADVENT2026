@@ -258,3 +258,46 @@ dialog[open]{animation:gift-reveal .38s cubic-bezier(.16,.85,.25,1) both}@keyfra
 .day-16 .gift-head{background:#101c30;color:#f9e9c6}.day-16 .gift-head h2{color:#f9e9c6}.day-16 .subtitle,.day-16 .eyebrow{color:#d9bd82}.day-16 .gift-body{background:#faf3e4;color:#263548}.parallel-art{display:block;width:100%;height:auto;border-radius:10px;margin-top:12px}.day-16 .parallel-copy{background:#192d46;color:#f9e9c6;width:100%;border-radius:24px;padding:13px;font-weight:600}.parallel-ending{text-align:center;color:#8b6a36;font-style:italic}
 
 .day-20 .gift-head{background:#18372e;color:#f9e9c6}.day-20 .gift-head h2{color:#f9e9c6}.day-20 .subtitle,.day-20 .eyebrow{color:#d9bd82}.day-20 .gift-body{background:#faf3e4;color:#234437}.day-20 .travel-copy{background:#234437;color:#f9e9c6;width:100%;border-radius:24px;padding:13px;font-weight:600}
+
+/* Day 24 compact layout — scoped to the Christmas finale */
+dialog.day-24{width:min(1020px,96vw)}
+dialog.day-24 .gift-head{padding:12px 48px 10px;background:linear-gradient(135deg,#315644,#173e30)}
+dialog.day-24 .gift-head h2{font-size:clamp(1.45rem,3vw,2rem);margin:4px 0}
+dialog.day-24 .gift-head .eyebrow{padding:2px 9px;font-size:.65rem}
+dialog.day-24 .gift-head .subtitle{font-size:.82rem;line-height:1.3}
+dialog.day-24 .gift-body{padding:10px 14px}
+.day-24 .finale-hero{padding:7px 10px;margin:0 0 8px;box-shadow:none;border-radius:9px}
+.day-24 .finale-hero h3{white-space:normal;font:1rem/1.2 Georgia;margin:3px 0}
+.day-24 .finale-hero p{margin:2px 0;font-size:.78rem}
+.day-24 .finale-hero small{font-size:.62rem}
+.day-24 .finale-stars{display:none}
+.day-24 .finale-nav,.day-24 .finale-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0}
+.day-24 .finale-nav{position:sticky;top:0;z-index:2;background:#fbf4e4;padding:4px 0}
+.day-24 .finale-nav button,.day-24 .finale-tabs button{padding:7px 3px;min-height:36px;font-size:.78rem;border-radius:7px}
+.day-24 .finale-nav button[aria-pressed=true]{background:#254b36;color:#fff0d3}
+.day-24 .finale-panel{padding:10px 12px;margin:8px 0;border-radius:10px}
+.day-24 .finale-panel[hidden]{display:none!important}
+.day-24 .finale-panel h3{font-size:1.3rem;margin:4px 0 8px}
+.day-24 .finale-panel p{margin:5px 0;line-height:1.4}
+.day-24 .finale-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.day-24 .finale-compare>.note{grid-column:1/-1}
+.day-24 .finale-example{padding:10px;margin:0}
+.day-24 .finale-meter{margin:8px 0}
+.day-24 .finale-track{height:8px;margin-top:3px}
+.day-24 .finale-hack{padding:0;margin:0;background:transparent;border:0;border-top:1px solid #dfcfad;border-radius:0}
+.day-24 .finale-hack-row{display:flex;align-items:center;gap:9px;padding:8px 2px;list-style:none}
+.day-24 summary.finale-hack-row{cursor:pointer}
+.day-24 summary.finale-hack-row::-webkit-details-marker{display:none}
+.day-24 summary.finale-hack-row:after{content:'+';color:#987443;font-size:1.2rem;margin-left:auto}
+.day-24 details[open]>summary.finale-hack-row:after{content:'−'}
+.day-24 .finale-hack-row>small{color:#987443;font-size:.75rem}
+.day-24 .finale-hack-info{flex:1;min-width:0}
+.day-24 .finale-hack h4{margin:0;font-size:.95rem;line-height:1.3}
+.day-24 .finale-hack-info p{margin:2px 0 0;font-size:.8rem;color:#596958}
+.day-24 .finale-hack-content{background:#f3ebda;border-radius:8px;padding:8px 10px;margin:0 0 8px 24px}
+.day-24 .finale-hack-content .prompt{white-space:pre-wrap;padding:6px;margin:4px 0}
+.day-24 .finale-hack-content button,.day-24 .finale-example button{padding:6px 10px;font-size:.8rem;min-height:32px}
+.day-24 .finale-resource{gap:2px;padding:8px 0}
+.day-24 .finale-save{padding:9px;font-size:.9rem}
+.day-24 .finale-footer{font-size:.85rem;margin:8px 0 0}
+@media(max-width:540px){dialog.day-24 .gift-body{padding:8px 10px}.day-24 .finale-compare{grid-template-columns:1fr}.day-24 .finale-panel{padding:9px}.day-24 .finale-nav button,.day-24 .finale-tabs button{font-size:.72rem}}
