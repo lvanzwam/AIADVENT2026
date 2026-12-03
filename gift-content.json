@@ -453,6 +453,29 @@
       ]
     ]
   ],
+  "23": [
+    "The Wishes You Forgot",
+    [
+      [
+        "ChatGPT",
+        "https://chatgpt.com/"
+      ],
+      [
+        "Claude",
+        "https://claude.ai/"
+      ],
+      [
+        "Copilot",
+        "https://copilot.microsoft.com/"
+      ]
+    ],
+    [
+      [
+        "The Magic Prompt",
+        "# The Wishes You Forgot\n\nCreate a deeply personal New Year's gift for me: twelve meaningful wishes for 2027, inspired by the story of my life as revealed through our conversations.\n\nAct as a thoughtful storyteller and keeper of forgotten dreams.\n\n## Rediscover my story\nExplore the oldest and most relevant conversation history, memories and shared context you can genuinely access, through December 2026. Look beyond recent conversations and professional productivity goals. Find forgotten dreams, creative interests, adventures, small joys and hopes that may have been overshadowed by everyday responsibilities.\n\nNever invent memories, wishes, quotations or personal experiences. Distinguish genuine past wishes from creative interpretations. Do not assume an ambition remains unfinished simply because you have no update. Avoid sensitive or private subjects unless I explicitly choose to include them. If you have insufficient context, ask me for a few meaningful memories instead.\n\n## Twelve wishes for 2027\nWrite twelve meaningful wishes, one for each month of 2027. Begin each with “May 2027 bring you...” or another natural expression of hope. Connect each wish to something genuinely meaningful from my story. Be warm, imaginative and specific without turning the wishes into goals, obligations or productivity tasks.\n\n## A letter to my future self\nWrite a heartfelt letter addressed to my future self, celebrating what matters to me and leaving room for unexpected joy. Keep it grounded in the context I have shared.\n\n## A New Year's card\nCreate an original illustrated New Year's card inspired by the wishes, with a magical winter atmosphere and the title “The Wishes You Forgot — 2027”. Use symbolic details rather than sensitive personal information. Generate the actual image if image generation is available; otherwise clearly explain the limitation.\n\nPresent the wishes, letter and card in English. Begin now."
+      ]
+    ]
+  ],
   "24": [
     "The Art of Prompting",
     [],
