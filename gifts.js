@@ -6,6 +6,7 @@ import {radar} from './radar.js';
 import {quiz} from './quiz.js';
 
 const subtitles={
+  23:'Some dreams are waiting to be remembered.',
   20:'Your personality. Your adventure.',
   16:'One you. Three lives. Infinite possibilities.',
   21:'Your past is about to testify.',
@@ -76,6 +77,17 @@ export function renderGift(root,modal,n,data,{preview}){
   const body=el(root,'div','','gift-body');
   if(!data){el(body,'p','This gift is still being prepared. Return to this door for its reveal.');return}
   const [,links,prompts]=data;
+  if(n===23){
+    const art=el(body,'img','','parallel-art');art.src='./assets/wishes-2027.svg';art.alt='An enchanted Christmas envelope with a snowy cottage and golden stars';
+    el(body,'p','May 2027 bring your forgotten dreams to life.','parallel-ending');
+    el(body,'p','Rediscover the dreams, little joys and forgotten ambitions hidden in your conversations with AI.');
+    section(body,'Your Christmas gift includes:');const list=el(body,'ul');['Twelve personal wishes — one for each month of 2027.','Rediscovered dreams and meaningful memories.','A personalised illustrated New Year’s card.','A heartfelt letter to your future self.'].forEach(s=>el(list,'li',s));
+    copy(body,'✦ Copy the Magic Prompt',prompts[0][1]).classList.add('wishes-copy');
+    const full=details(body,'View full prompt');el(full,'p',prompts[0][1],'prompt');
+    const nav=el(body,'div','','sketch-assistants');links.forEach(([name,url])=>link(nav,name,url));
+    el(body,'p','Your experience depends on the conversation history your AI can access. Image generation depends on your assistant.','note');
+    el(body,'p','Not another list of goals. A little magic for your future.','parallel-ending');return;
+  }
   if(n===20){
     const lights=el(head,'div','','sketch-lights');lights.setAttribute('aria-hidden','true');head.insertBefore(lights,title);for(let i=0;i<11;i++)el(lights,'i');
     const art=el(head,'img','','parallel-art');art.src='./assets/travel-challenge.svg';art.alt='Snowy village, mountain sleeper train and northern lights cabin';
