@@ -6,6 +6,7 @@ import {radar} from './radar.js';
 import {quiz} from './quiz.js';
 
 const subtitles={
+  18:'A tiny annoyance. A wildly unnecessary invention.',
   23:'Some dreams are waiting to be remembered.',
   20:'Your personality. Your adventure.',
   16:'One you. Three lives. Infinite possibilities.',
@@ -69,6 +70,45 @@ function calm(root,links,prompts){
   link(source,'Download the skill','./resources/i-have-adhd/SKILL.md').download='SKILL.md';
 
 }
+function impossible(root,links,prompts){
+  el(root,'p','Take one tiny annoyance, add two unrelated objects, and invent something that definitely should not exist.');
+  const demo=el(root,'section','','memory-demo');
+  el(demo,'small','INVENTION LAB · FICTIONAL DEMO','eyebrow');
+  const scene=el(demo,'div','','invention-scene');scene.setAttribute('aria-hidden','true');
+  const sky=el(scene,'div','','invention-sky');
+  for(const [x,y,delay,size] of [[10,23,0,13],[22,62,490,7],[32,15,180,9],[64,17,100,6],[74,68,290,11],[87,28,410,15],[90,64,80,6],[12,72,270,5],[54,9,330,10],[79,12,220,7]]){
+    const star=el(sky,'i','✦','invention-star');star.style.cssText=`--x:${x}%;--y:${y}%;--delay:${delay}ms;--size:${size}px`;
+  }
+  const box=el(scene,'div','','invention-box');
+  for(const cls of ['invention-glow','invention-base','invention-lid','invention-bow'])el(box,'i','',cls);
+  const spray=el(scene,'div','','invention-spray');
+  for(let i=0;i<13;i++){
+    const angle=Math.PI*(.09+.82*i/12),range=60+(i%4)*19;
+    const star=el(spray,'i',i%3?'✦':'✧','invention-spark');star.style.cssText=`--dx:${Math.cos(angle)*range}px;--dy:${-Math.sin(angle)*range}px;--delay:${i%4*31}ms`;
+  }
+  const reveal=el(demo,'div','','invention-result');reveal.setAttribute('aria-live','polite');
+  const ideas=[
+    ['The Deadline Toaster','Miss a deadline? It prints a motivational speech on your toast. The speech gets longer every time you press snooze.'],
+    ['The Sock Telescope','Look through it to find a missing sock. It only works if you’re already wearing its partner.'],
+    ['The Weather Teacup','Your tea changes colour when it’s about to rain. In Amsterdam, it has learned to stay purple.']
+  ];
+  let next=0;
+  action(demo,'Reveal an invention',()=>{
+    const [name,description]=ideas[next++%ideas.length];
+    scene.classList.add('is-open');
+    spray.classList.remove('is-sparkling');
+    // Restart the short burst even when the previous reveal has finished.
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      void spray.offsetWidth;spray.classList.add('is-sparkling');
+    }
+    reveal.replaceChildren();el(reveal,'h3',name);el(reveal,'p',description);
+  },'primary-action');
+  section(root,'Make up your own');
+  copy(root,'Copy the Magic Prompt',prompts[0][1]);
+  el(details(root,'Read the full prompt'),'p',prompts[0][1],'prompt');
+  const nav=el(root,'div','','sketch-assistants');links.forEach(([name,url])=>link(nav,name,url));
+}
+
 export function renderGift(root,modal,n,data,{preview}){
   modal.className='day-'+n;root.replaceChildren();
   const head=el(root,'header','','gift-head');el(head,'small','December '+String(n).padStart(2,'0')+'   ✦   2026','eyebrow');
@@ -77,6 +117,7 @@ export function renderGift(root,modal,n,data,{preview}){
   const body=el(root,'div','','gift-body');
   if(!data){el(body,'p','This gift is still being prepared. Return to this door for its reveal.');return}
   const [,links,prompts]=data;
+  if(n===18){impossible(body,links,prompts);return}
   if(n===23){
     const art=el(body,'img','','parallel-art');art.src='./assets/wishes-2027.svg';art.alt='An enchanted Christmas envelope with a snowy cottage and golden stars';
     el(body,'p','May 2027 bring your forgotten dreams to life.','parallel-ending');
@@ -274,13 +315,25 @@ export function renderGift(root,modal,n,data,{preview}){
   else if(n===6){slideWorkshop(body,links,prompts);return}
   else if(n===7){settings(body);section(body,'Make it personal');cards(details(body,'Platform help centers'),links)}
   else if(n===9){
-    const shelf=el(body,'div','','shelf');['Professional email review','Document quality checker','Critical thinking','Learning coach','Meeting notes','ADHD-friendly assistance'].forEach(s=>el(shelf,'div',s));
-    el(body,'p','These are the six planned shelves. Individual skills and licenses are awaiting review.');section(body,'Browse discovery resources');cards(body,links);
+    el(body,'p','Pick one repeatable job. Copy a starter instruction, then adapt it to the tool and files you actually use.');
+    for(const entry of [
+      ['Email review','Keep my meaning and tone. Flag anything unclear, then suggest a cleaner draft without sending it.'],
+      ['Document check','Compare the draft to my checklist. Flag missing items and quote where you found each issue.'],
+      ['Critical thinking','Separate my assumptions from the evidence and give me one strong counterargument.'],
+      ['Learning coach','Ask one question at a time. Explain mistakes and revisit the points I missed.'],
+      ['Meeting notes','Using only the notes I give you, list decisions, actions, owners and deadlines. Mark missing details as unknown.'],
+      ['One step at a time','Give me one small action I can do now. Wait before suggesting the next step.']
+    ])prompt(body,entry);
+    section(body,'Browse discovery resources');cards(body,links);
+    el(body,'p','Review any third-party skill and its permissions before installing it.','note');
   }else if(n===10){
-    el(body,'p','Start with a topic and an exam date. Ask for a learning plan, then practise with flashcards and knowledge checks.');cards(body,[['ChatGPT Study Mode','https://chatgpt.com/studymode'],...links],['Work through a question with guided explanations.','Study from your own source material.']);el(body,'p','The learning coach is ready to copy. Additional study activities are in preparation.','note');
+    el(body,'p','Start with a topic and an exam date. Ask for a learning plan, then practise with flashcards and knowledge checks.');cards(body,[['ChatGPT Study Mode','https://chatgpt.com/studymode'],...links],['Work through a question with guided explanations.','Study from your own source material.']);section(body,'Two quick study activities');
+    prompt(body,['Five-minute recall','Give me five short questions based only on the notes below. Ask one at a time, wait for my answer, and point me to the relevant passage before moving on.']);
+    prompt(body,['Make an error log','From the answers I got wrong below, make a short list of concepts I confused. Give me one new practice question for each and wait for my answers before showing solutions.']);
   }else if(n===11){
     el(body,'ol','','writing-steps').innerHTML='<li>Select two or three representative writing samples.</li><li>Paste the samples after the prompt below.</li><li>Test the resulting style guide on a fresh draft.</li>';
-    el(body,'p','The style-guide prompt is ready to use. Further examples are in preparation.','note');
+    section(body,'Try your style guide');
+    prompt(body,['Test it on a fresh draft','Using the style guide below, rewrite my draft without changing its meaning or adding facts. Tell me which two style choices you copied and flag anything that still sounds unlike my samples.']);
   }else if(links.length)cards(body,links);
   prompts.forEach(p=>prompt(body,p));
   if(n===13)el(body,'p','Verify calculations against your source data. Remove confidential information before sharing a workbook.','note');
