@@ -379,6 +379,29 @@
       ]
     ]
   ],
+  "18": [
+    "The Impossible Invention",
+    [
+      [
+        "ChatGPT",
+        "https://chatgpt.com/"
+      ],
+      [
+        "Copilot",
+        "https://copilot.microsoft.com/"
+      ],
+      [
+        "Claude",
+        "https://claude.ai/"
+      ]
+    ],
+    [
+      [
+        "The Magic Prompt",
+        "The Impossible Invention\n\nHelp me invent a delightfully impossible gadget for one small, everyday annoyance.\n\nFirst, ask me for the annoyance and two unrelated objects. If I’m stuck, offer three playful combinations and let me pick one.\n\nThen give me three very different inventions. For each one, give it a name, explain what it does in one sentence, and add one ridiculous side effect. Ask me to choose a favourite.\n\nTurn my choice into a one-page invention pitch: a tagline, a three-step demo, and a labelled product sketch (or a clear text diagram if you can’t create an image). Finish with one simple mock-up I could make from ordinary materials. Keep the impossible parts clearly fictional and the mock-up safe."
+      ]
+    ]
+  ],
   "19": [
     "The AI Mistake Files",
     [],
