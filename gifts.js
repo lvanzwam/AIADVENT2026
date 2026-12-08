@@ -74,8 +74,19 @@ function impossible(root,links,prompts){
   el(root,'p','Take one tiny annoyance, add two unrelated objects, and invent something that definitely should not exist.');
   const demo=el(root,'section','','memory-demo');
   el(demo,'small','INVENTION LAB · FICTIONAL DEMO','eyebrow');
-  const box=el(demo,'p','🎁','parallel-ending');box.setAttribute('aria-hidden','true');
-  const reveal=el(demo,'div');reveal.setAttribute('aria-live','polite');
+  const scene=el(demo,'div','','invention-scene');scene.setAttribute('aria-hidden','true');
+  const sky=el(scene,'div','','invention-sky');
+  for(const [x,y,delay,size] of [[10,23,0,13],[22,62,490,7],[32,15,180,9],[64,17,100,6],[74,68,290,11],[87,28,410,15],[90,64,80,6],[12,72,270,5],[54,9,330,10],[79,12,220,7]]){
+    const star=el(sky,'i','✦','invention-star');star.style.cssText=`--x:${x}%;--y:${y}%;--delay:${delay}ms;--size:${size}px`;
+  }
+  const box=el(scene,'div','','invention-box');
+  for(const cls of ['invention-glow','invention-base','invention-lid','invention-bow'])el(box,'i','',cls);
+  const spray=el(scene,'div','','invention-spray');
+  for(let i=0;i<13;i++){
+    const angle=Math.PI*(.09+.82*i/12),range=60+(i%4)*19;
+    const star=el(spray,'i',i%3?'✦':'✧','invention-spark');star.style.cssText=`--dx:${Math.cos(angle)*range}px;--dy:${-Math.sin(angle)*range}px;--delay:${i%4*31}ms`;
+  }
+  const reveal=el(demo,'div','','invention-result');reveal.setAttribute('aria-live','polite');
   const ideas=[
     ['The Deadline Toaster','Miss a deadline? It prints a motivational speech on your toast. The speech gets longer every time you press snooze.'],
     ['The Sock Telescope','Look through it to find a missing sock. It only works if you’re already wearing its partner.'],
@@ -84,12 +95,13 @@ function impossible(root,links,prompts){
   let next=0;
   action(demo,'Reveal an invention',()=>{
     const [name,description]=ideas[next++%ideas.length];
-    box.textContent='✨';
-    reveal.replaceChildren();el(reveal,'h3',name);el(reveal,'p',description);
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof box.animate==='function'){
-      box.getAnimations?.().forEach(a=>a.cancel());
-      box.animate([{transform:'scale(.7) rotate(-12deg)',opacity:.35},{transform:'scale(1.25) rotate(8deg)',opacity:1,offset:.60},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:480,easing:'ease-out'});
+    scene.classList.add('is-open');
+    spray.classList.remove('is-sparkling');
+    // Restart the short burst even when the previous reveal has finished.
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      void spray.offsetWidth;spray.classList.add('is-sparkling');
     }
+    reveal.replaceChildren();el(reveal,'h3',name);el(reveal,'p',description);
   },'primary-action');
   section(root,'Make up your own');
   copy(root,'Copy the Magic Prompt',prompts[0][1]);
