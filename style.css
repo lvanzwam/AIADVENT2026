@@ -304,3 +304,28 @@ dialog.day-24 .gift-body{padding:10px 14px}
 
 /* Day 23 — The Wishes You Forgot */
 dialog.day-23 .gift-head{background:linear-gradient(135deg,#794761,#422b4c);padding:16px 42px}dialog.day-23 .gift-head h2{font-size:clamp(1.7rem,4vw,2.4rem)}.day-23 .gift-body{background:#fcf3e5;color:#62364e;padding:14px 18px}.day-23 .parallel-art{margin:0;max-height:300px;object-fit:contain;background:#35274e}.day-23 .wishes-copy{width:100%;background:#62364e;color:#fff4e5;border-radius:20px;padding:12px}.day-23 .gift-body li{margin:4px 0}.day-23 .parallel-ending{color:#89654e}
+
+/* Day 18: a midnight-blue holiday gift with a reduced-motion alternative. */
+dialog.day-18 .gift-head{background:linear-gradient(135deg,#102039,#233f65);color:#fff3d4}
+.day-18 .memory-demo{border:1px solid #d5b87a;background:#fcf5e8;color:#182941}
+.invention-scene{position:relative;isolation:isolate;overflow:hidden;height:clamp(150px,34vw,212px);margin:8px 0 12px;border-radius:14px;background:radial-gradient(ellipse at 50% 87%,#536787 0%,#1d3556 44%,#101c33 78%);box-shadow:inset 0 0 0 1px #e6ca854d}
+.invention-scene::after{content:'';position:absolute;z-index:-1;inset:auto -12% -33% -12%;height:62%;border-radius:50%;background:radial-gradient(ellipse at center,#fbefcb32,transparent 71%);pointer-events:none}
+.invention-sky,.invention-spray{position:absolute;inset:0;pointer-events:none}
+.invention-star,.invention-spark{position:absolute;color:#ffe4a3;font-style:normal;text-shadow:0 0 7px #ffd363cc}
+.invention-star{left:var(--x);top:var(--y);font-size:var(--size);opacity:.62;animation:advent18-twinkle 1s var(--delay) ease-in-out 2}
+.invention-box{position:absolute;left:50%;bottom:21%;width:92px;height:68px;transform:translateX(-50%);filter:drop-shadow(0 11px 9px #080f1c99)}
+.invention-base,.invention-lid,.invention-bow,.invention-glow{position:absolute;display:block}
+.invention-base,.invention-lid{background:linear-gradient(90deg,transparent 42%,#c89748 42%,#ffe4a4 51%,#d1a256 58%,transparent 58%),linear-gradient(135deg,#305680,#1b3457 78%);border:1px solid #f6db9266;box-sizing:border-box}
+.invention-base{inset:15px 3px 0;border-radius:3px 3px 8px 8px;box-shadow:inset 0 -7px 10px #0f24476b}
+.invention-lid{top:0;left:-4px;right:-4px;height:21px;border-radius:6px;box-shadow:0 4px 10px #10192f88}
+.invention-bow{top:-12px;left:50%;width:10px;height:13px;border-radius:4px;background:#ffe4a4;transform:translateX(-50%)}
+.invention-bow::before,.invention-bow::after{content:'';position:absolute;top:-3px;width:26px;height:14px;border:3px solid #edc774;border-radius:55% 60% 48% 60%;box-sizing:border-box}
+.invention-bow::before{right:7px;transform:rotate(23deg)}.invention-bow::after{left:7px;transform:rotate(-23deg)}
+.invention-glow{bottom:19px;left:50%;width:145px;height:104px;transform:translateX(-50%);background:radial-gradient(ellipse at center,#ffd171a8,transparent 68%);opacity:0}
+.is-open .invention-lid{transform:translate(-5px,-27px) rotate(-12deg)}.is-open .invention-bow{transform:translate(-10px,-27px) rotate(-12deg)}.is-open .invention-glow{opacity:.9}
+.invention-lid,.invention-bow,.invention-glow{transition:transform 430ms cubic-bezier(.2,.8,.2,1),opacity 380ms ease-out}
+.invention-spark{left:50%;top:63%;font-size:15px;opacity:0}.is-sparkling .invention-spark{animation:advent18-burst 720ms var(--delay) ease-out both}
+.invention-result:empty{display:none}.invention-result p{margin-bottom:8px}
+@keyframes advent18-twinkle{0%,100%{opacity:.58;transform:scale(.88)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes advent18-burst{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}72%{opacity:.92}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(90deg) scale(.7)}}
+@media(prefers-reduced-motion:reduce){.invention-scene *{animation:none!important;transition:none!important}}
